@@ -1,0 +1,67 @@
+{
+  "title": "Refund Policy – AI Label Remover",
+  "description": "AI Label Remover's refund policy: 14 days to change your mind on Creator and Studio plans, how to cancel, and how to request your refund.",
+  "h1": "Refund Policy",
+  "heroText": "",
+  "ctas": [
+    {
+      "label": "Request a refund",
+      "href": "/contact/",
+      "primary": true
+    },
+    {
+      "label": "See plans and prices",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans-and-prices",
+      "title": "Plans and what they cost",
+      "body": "Two paid plans exist. Creator costs $7 a month or $70 a year; new customers pay $1 for their first month. Studio costs $19 a month or $190 a year and raises the batch and file-size limits, including bulk image processing in bigger batches. Both handle videos up to the lengths shown on the pricing page."
+    },
+    {
+      "id": "fourteen-day-refund",
+      "title": "Fourteen days to change your mind",
+      "body": "If a plan does not work for you, write to us within 14 days of the payment for a full refund. We ask for the email address you paid with and, if it helps us diagnose the problem, the file that failed. Refunds go back to the original payment method."
+    },
+    {
+      "id": "cancelling",
+      "title": "Cancelling a subscription",
+      "body": "You can cancel any time through the contact page. Cancelling stops the next renewal; your plan stays active until the end of the period you already paid for, and files already processed stay yours."
+    },
+    {
+      "id": "renewals",
+      "title": "Renewals",
+      "body": "Plans renew automatically at the regular price: $7 or $19 a month, or $70 or $190 a year. The $1 first month applies once, to new customers only; the second month bills at the regular $7."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How do I get my money back?",
+      "answer": "Write through the contact form within 14 days of the charge, with the email you paid under. We refund the full amount to your original payment method."
+    },
+    {
+      "question": "What happens to my plan after cancelling?",
+      "answer": "It stays active until the end of the period you paid for, then simply ends. You are not charged again."
+    },
+    {
+      "question": "Does the $1 first month renew at $1?",
+      "answer": "No. The intro price covers your first month only and is for new customers. From the second month the Creator plan bills at $7 a month unless you cancel."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Refund Policy",
+    "author": {
+      "@type": "Organization",
+      "name": "AI Label Remover"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI Label Remover"
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "title": "Terms of Use – AI Label Remover",
+  "description": "The rules for using AI Label Remover: what the tool does, what it does not promise, and what you may not use it for.",
+  "h1": "Terms of Use",
+  "heroText": "",
+  "ctas": [
+    {
+      "label": "Back to the tool",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-the-tool-does",
+      "title": "What the tool does",
+      "body": "AI Label Remover strips the metadata that makes Instagram, TikTok and other platforms mark a file as AI-generated, including the hidden fields behind the Instagram AI info label. It changes embedded data, not the image itself, and it cannot promise how any platform will classify or reach your post."
+    },
+    {
+      "id": "your-responsibility",
+      "title": "Your responsibility",
+      "body": "You may only upload files you own or have the right to edit. Whether a post must be disclosed as AI-generated is governed by each platform's rules and, in some places, by law. Removing provenance metadata does not remove any duty you have to label AI content honestly, and you take responsibility for how you use cleaned files."
+    },
+    {
+      "id": "independent-site",
+      "title": "Independent site",
+      "body": "AI Label Remover is an independent site run by its owner. It is not affiliated with, endorsed by, or connected to Meta, Instagram, TikTok, YouTube, Adobe or any generator whose files it processes."
+    },
+    {
+      "id": "no-warranty",
+      "title": "No warranty",
+      "body": "The tool is provided as is. We do not promise that any specific platform will drop a label, restore reach, or treat a cleaned file in any particular way. If something breaks, tell us through the [contact page](/contact/) and we will fix what we can."
+    },
+    {
+      "id": "paid-plans",
+      "title": "Paid plans",
+      "body": "If you subscribe to a paid plan, billing, cancellation and refunds follow the [refund policy](/refund/). Bulk image processing limits on paid plans are stated on the pricing page."
+    }
+  ],
+  "faq": [
+    {
+      "question": "May I use the tool on files I did not create?",
+      "answer": "Only if you have the right to edit them, for example a licence from the creator. Cleaning someone else's file without permission is not allowed."
+    },
+    {
+      "question": "Does removing the label break platform rules?",
+      "answer": "That depends on each platform's own terms and your local disclosure law. The tool removes embedded metadata; what you must disclose about AI content remains your responsibility."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Terms of Use",
+    "author": {
+      "@type": "Organization",
+      "name": "AI Label Remover"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI Label Remover"
+    }
+  }
+}

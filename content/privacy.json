@@ -1,0 +1,86 @@
+{
+  "title": "Privacy Policy – AI Label Remover",
+  "description": "How AI Label Remover handles your images: photos stay in your browser, nothing is uploaded, and only the metadata that carries AI labels is removed.",
+  "h1": "Privacy Policy",
+  "heroText": "",
+  "ctas": [
+    {
+      "label": "Back to the tool",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-happens-to-your-files",
+      "title": "What happens to your files",
+      "body": "AI Label Remover runs in your browser. The photos you drop in to remove AI labels never leave your device: the tool reads and rewrites the file locally, and no copy is sent to a server.",
+      "items": [
+        {
+          "title": "No upload",
+          "body": "Image processing happens on your device. We never receive the photos or videos you clean."
+        },
+        {
+          "title": "Lossless metadata removal",
+          "body": "The tool strips the metadata fields that trigger labels and leaves the pixels untouched, so the image you download is the image you brought."
+        },
+        {
+          "title": "No account needed",
+          "body": "The free tool works without sign-in, so there is no profile tied to your images in the first place."
+        }
+      ]
+    },
+    {
+      "id": "metadata-we-remove",
+      "title": "Which metadata is removed",
+      "body": "Only the embedded fields that platforms read when they decide to label a post.",
+      "items": [
+        {
+          "title": "C2PA metadata",
+          "body": "Content Credentials and other provenance records written by AI generators."
+        },
+        {
+          "title": "EXIF metadata",
+          "body": "Camera settings, timestamps and device details embedded in the file."
+        },
+        {
+          "title": "IPTC metadata and XMP",
+          "body": "Description, copyright and history fields, including the instructions fields some tools write."
+        }
+      ]
+    },
+    {
+      "id": "contact-messages",
+      "title": "Messages you send us",
+      "body": "If you write through the form on the contact page, we keep your message and the reply address you give so we can answer. We use it for nothing else and delete it once your question is resolved."
+    },
+    {
+      "id": "no-tracking",
+      "title": "No tracking or sale of data",
+      "body": "We do not sell data, run advertising networks on this site, or build profiles of visitors. See our [Terms of Use](/terms/) for the rules that govern using the site."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do you see the images I process?",
+      "answer": "No. The tool runs entirely in your browser, so your photos stay on your device while the metadata is removed. Nothing is uploaded to us."
+    },
+    {
+      "question": "Do you keep any information about me?",
+      "answer": "Only what you type into the contact form, which we keep to answer you and then delete. The tool itself collects nothing."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Privacy Policy",
+    "author": {
+      "@type": "Organization",
+      "name": "AI Label Remover"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI Label Remover"
+    }
+  }
+}

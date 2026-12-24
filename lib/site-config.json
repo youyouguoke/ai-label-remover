@@ -1,0 +1,980 @@
+{
+  "title": "AI Label Remover – Free Browser Tool, No Upload",
+  "description": "Remove AI labels by stripping C2PA, EXIF, XMP and IPTC metadata right in your browser. Pixels unchanged, no upload, no sign-up, free.",
+  "brandName": "AI Label Remover",
+  "domain": "ai-label-remover.shipsite-preview.dev",
+  "language": "en",
+  "locales": [],
+  "routes": [
+  {
+    "path": "/",
+    "contentKey": "home",
+    "title": "AI Label Remover – Free Browser Tool, No Upload",
+    "description": "AI label remover in your browser: strip C2PA, EXIF, XMP and IPTC metadata with no upload, no account, pixels untouched. Single images free.",
+    "index": true,
+    "canonical": "/",
+    "navLabel": "AI Label Remover",
+    "role": "home",
+    "routeArchetype": "home_tool",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "35478cfb1f265ff3e77d42d0c5b52e0c4b3beb7c42e18b3774bfecca033ff46a",
+    "requiredStates": [
+      "empty",
+      "selected_or_uploaded",
+      "processing",
+      "success",
+      "validation_error",
+      "runtime_error",
+      "reset"
+    ],
+    "requiredActions": [
+      "select_or_upload",
+      "preview_source",
+      "start_or_confirm_processing",
+      "preview_result",
+      "download",
+      "replace_or_reset"
+    ],
+    "copyContractRef": "copy:061ccfcc523916db2c42b75df1c19d35410c7bb39eefd61a328250cd8b9588a0",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-24"
+  },
+  {
+    "path": "/pricing/",
+    "contentKey": "pricing",
+    "title": "Pricing – AI Label Remover",
+    "description": "Free single-image stripping in your browser; Creator from $7 a month for batches and video; Studio for daily, multi-platform output. Cancel anytime.",
+    "index": true,
+    "canonical": "/pricing/",
+    "navLabel": "Pricing",
+    "role": "pricing",
+    "routeArchetype": "pricing",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/pricing/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "44fb7fb0c4431510da4ba99b71af22af76a749651aa7790aa188a6072630ded4",
+    "requiredStates": [
+      "plans_ready",
+      "checkout_unavailable_or_removed"
+    ],
+    "requiredActions": [
+      "inspect_plan_limits",
+      "select_plan_or_contact"
+    ],
+    "copyContractRef": "copy:ffa48a80c11d84863d5c70d35b08cc5aa8f07a8631d7efc600deb65685c22c53",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-24"
+  },
+  {
+    "path": "/c2pa-checker/",
+    "contentKey": "c2pa-checker",
+    "title": "C2PA Checker – Check a File for AI Metadata Free",
+    "description": "Check a file for C2PA content credentials, XMP, EXIF and IPTC metadata without uploading it — a free browser-based tool with a plain-language report.",
+    "index": true,
+    "canonical": "/c2pa-checker/",
+    "navLabel": "C2PA Checker",
+    "role": "tool",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/c2pa-checker/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "321d000344b32dd7bea354a547b461335a5704401f74a597d75357d3ee8d9394",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:2cd897cb6c09ac10efb2d55fad1bff7985302518b0f23b052bcdaa25e75e4b11",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-24"
+  },
+  {
+    "path": "/contact/",
+    "contentKey": "contact",
+    "title": "Contact AI Label Remover",
+    "description": "Write to the owner of AI Label Remover through the message form: a result that looks wrong, a billing question, or a privacy or deletion request.",
+    "index": true,
+    "canonical": "/contact/",
+    "navLabel": "Contact",
+    "role": "contact",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/contact/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "e2a9059fbd60c91528f6ea2bc5364f604d5377da4f120f8b8c807846329229b2",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:43fb667a75353f6d38540b2c1707d23da6a0437d39b59dc6e340193134960001",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-24"
+  },
+  {
+    "path": "/privacy/",
+    "contentKey": "privacy",
+    "title": "Privacy Policy – AI Label Remover",
+    "description": "How AI Label Remover handles your images: photos stay in your browser, nothing is uploaded, and only the metadata that carries AI labels is removed.",
+    "index": true,
+    "canonical": "/privacy/",
+    "navLabel": "Privacy",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:171745a164e801e2f4166d7734b3b9864bbc67fff8da5d5824eda81855aa8a21",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-24"
+  },
+  {
+    "path": "/terms/",
+    "contentKey": "terms",
+    "title": "Terms of Use – AI Label Remover",
+    "description": "The rules for using AI Label Remover: what the tool does, what it does not promise, and what you may not use it for.",
+    "index": true,
+    "canonical": "/terms/",
+    "navLabel": "Terms",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:e5f3e803b7b0f4b9a3bbdb22eb54580d76a1e97f092774fb43f681cf72aec3dd",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-24"
+  },
+  {
+    "path": "/cookies/",
+    "contentKey": "cookies",
+    "title": "Cookies – AI Label Remover",
+    "description": "AI Label Remover uses no advertising or tracking cookies. What the site stores on your device, and how to control it.",
+    "index": true,
+    "canonical": "/cookies/",
+    "navLabel": "Cookies – AI Label Remover",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:ea49797b681c82a13c96887c561747fe8ce4b21aa4135f8cb21f377d84f51389",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-24"
+  },
+  {
+    "path": "/refund/",
+    "contentKey": "refund",
+    "title": "Refund Policy – AI Label Remover",
+    "description": "AI Label Remover's refund policy: 14 days to change your mind on Creator and Studio plans, how to cancel, and how to request your refund.",
+    "index": true,
+    "canonical": "/refund/",
+    "navLabel": "Refund Policy – AI Label Remover",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:83c7fa571fe92f644e056bedbbc35e3e735f7a5855fb8ba69635cd4b8201d568",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-24"
+  }
+],
+  "nav": [
+  {
+    "label": "AI Label Remover",
+    "href": "/"
+  },
+  {
+    "label": "Pricing",
+    "href": "/pricing/"
+  },
+  {
+    "label": "C2PA Checker",
+    "href": "/c2pa-checker/"
+  }
+],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+  "background": "#16181b",
+  "surface": "#202429",
+  "text": "#eceef1",
+  "accent": "#f2c14e",
+  "font": "system-ui, sans-serif"
+},
+  "visual": {
+  "layoutArchetype": "A single evidence bench: every page is one strong central ob",
+  "navigationModel": "Header with mark and wordmark left, three links grouped clos",
+  "heroComposition": "One compact centred line that reads as the tool's title, dir",
+  "radiusFamily": "Tight 6px corners everywhere — bench, cards, buttons, fields",
+  "buttonGeometry": "Flat solid fills, minimum height 48px; one evidence-yellow p",
+  "surfaceTreatment": "Panels one tone step above the graphite ground (#202429 on #",
+  "backgroundTexture": "None: the ground stays clean so the yellow redaction bar and",
+  "dataDisplay": "Metadata as a real table with tabular figures; field names i",
+  "iconLanguage": "No decorative icon set: the only marks are the frame-and-bar",
+  "sectionSequence": [
+    "tool",
+    "short-answer",
+    "how-it-works",
+    "platform-labels",
+    "closing-action-back-to-the-tool"
+  ],
+  "density": "comfortable",
+  "motion": "subtle",
+  "motionMotifs": [
+    "The redaction bar: a removed metadata row is struck by a yel",
+    "The report builds row by row as the reader walks the file",
+    "Presses answer in place in 150ms"
+  ],
+  "typeScale": 1.4,
+  "headingWeight": 600,
+  "headingCase": "none",
+  "contentMeasure": 68,
+  "maxWidth": 1120,
+  "colors": {
+    "background": "#16181b",
+    "surface": "#202429",
+    "text": "#eceef1",
+    "accent": "#f2c14e",
+    "secondary": "#8fb8c9",
+    "gradient": {
+      "angle": 195,
+      "from": "#302c21",
+      "to": "#584b2a"
+    },
+    "font": "'Hanken Grotesk', -apple-system, 'Segoe UI', sans-serif",
+    "headingFont": "'Hanken Grotesk', -apple-system, 'Segoe UI', sans-serif"
+  },
+  "variantDefaults": {
+    "tool": "The evidence bench: one full-width card, drop zone across th",
+    "hero": "One compact centred line that reads as the page's tool title",
+    "actions": "One quiet closing band whose single action returns to this p",
+    "cards": "Plain titled rows with one sentence each, no icon tiles."
+  },
+  "aestheticDirection": "evidence room graphite with an evidence-tag yellow",
+  "customDialect": {
+    "space": {
+      "related": 1,
+      "group": 1.15,
+      "section": 1.3
+    },
+    "headingTracking": "-0.01em",
+    "displayFloorBoost": 1,
+    "textureOpacity": 0,
+    "motion": {
+      "duration": 0.8,
+      "distance": 0.8,
+      "ease": "cubic-bezier(0.3,0,0.2,1)"
+    }
+  },
+  "firstScreenBrief": "",
+  "brandVoice": {
+    "headline": "Every pixel stays, every label goes.",
+    "lede": "Drop your file in the browser and download it with the hidden AI metadata gone — pixels untouched, nothing uploaded."
+  },
+  "signatureObject": "",
+  "subjectInventory": []
+},
+  "composition": {
+  "root": {
+    "type": "shell",
+    "children": [
+      {
+        "type": "nav"
+      },
+      {
+        "type": "hero",
+        "variant": "one compact line that reads as the tool's title, centred, no"
+      },
+      {
+        "type": "tool",
+        "variant": "the evidence bench: one full-width graphite card, drop zone",
+        "capability": "strip-labels",
+        "motion": "the redaction bar sweeps a removed row in 400ms, then the ro"
+      },
+      {
+        "type": "prose",
+        "variant": "the short answer under the tool, one lede on the content col",
+        "source": "tool"
+      },
+      {
+        "type": "row",
+        "collapse": "stack",
+        "children": [
+          {
+            "type": "group",
+            "span": 7,
+            "children": [
+              {
+                "type": "steps",
+                "variant": "numbered at text size, each step one heading and one sentenc",
+                "source": "how-it-works"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 5,
+            "sticky": true,
+            "children": [
+              {
+                "type": "cards",
+                "variant": "plain titled rows, one per platform label, no icon tiles",
+                "source": "platform-labels"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "actions",
+        "variant": "one quiet closing band whose single action says the tool's o",
+        "source": "start",
+        "motion": "none"
+      },
+      {
+        "type": "footer"
+      }
+    ]
+  }
+},
+  "routeCompositions": {
+  "/c2pa-checker/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "one compact line naming the checker, centred"
+        },
+        {
+          "type": "tool",
+          "variant": "the same evidence bench, preset read-only: the report shows",
+          "capability": "c2pa-scan"
+        },
+        {
+          "type": "row",
+          "collapse": "stack",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "what-c2pa-is"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "media",
+                  "variant": "the abstract metadata-strata illustration set to the column",
+                  "source": "what-c2pa-is"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "variant": "real table, tabular figures, metadata type / what it carries",
+          "source": "metadata-types",
+          "mobilePresentation": "cards"
+        },
+        {
+          "type": "steps",
+          "variant": "numbered at text size",
+          "source": "how-to-read-results"
+        },
+        {
+          "type": "actions",
+          "variant": "one quiet band, single action returning to this page's check",
+          "source": "check-or-strip"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/pricing/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "one short headline with the monthly/annual toggle beside it,"
+        },
+        {
+          "type": "cards",
+          "variant": "three plan cards side by side: Free, Creator (featured with",
+          "source": "plans"
+        },
+        {
+          "type": "table",
+          "variant": "feature comparison grouped under small headings, the Creator",
+          "source": "comparison",
+          "mobilePresentation": "cards"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/contact/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "one compact line naming the contact page"
+        },
+        {
+          "type": "row",
+          "collapse": "stack",
+          "children": [
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "what-to-write"
+                },
+                {
+                  "type": "prose",
+                  "source": "limits"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "one compact line that reads as the tool's title, centred, no"
+        },
+        {
+          "type": "tool",
+          "variant": "the evidence bench: one full-width graphite card, drop zone",
+          "capability": "strip-labels",
+          "motion": "the redaction bar sweeps a removed row in 400ms, then the ro"
+        },
+        {
+          "type": "prose",
+          "variant": "the short answer under the tool, one lede on the content col",
+          "source": "tool"
+        },
+        {
+          "type": "row",
+          "collapse": "stack",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "steps",
+                  "variant": "numbered at text size, each step one heading and one sentenc",
+                  "source": "how-it-works"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "sticky": true,
+              "children": [
+                {
+                  "type": "cards",
+                  "variant": "plain titled rows, one per platform label, no icon tiles",
+                  "source": "platform-labels"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "actions",
+          "variant": "one quiet closing band whose single action says the tool's o",
+          "source": "start",
+          "motion": "none"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  }
+},
+  "capabilities": [
+  {
+    "id": "strip-labels",
+    "title": "Remove AI label metadata",
+    "summary": "Reads the image entirely in the browser, lists the C2PA, EXIF, XMP and IPTC blocks it finds, removes them and hands back a clean file with identical pixels.",
+    "operation": "file-transform",
+    "params": {
+      "targetMimeType": "image/png",
+      "targetExtension": "png",
+      "maxInputBytes": 26214400,
+      "acceptMimeTypes": [
+        "image/jpeg",
+        "image/png",
+        "image/webp"
+      ],
+      "rejectMessage": "This file type can't be read in your browser. Try a JPG, PNG or WebP image."
+    },
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "The file never leaves your browser. No upload, no server, no copy kept.",
+    "inputs": [
+      {
+        "id": "file",
+        "kind": "file",
+        "label": "Drop your image here, paste it, or choose a file",
+        "required": true,
+        "accept": [
+          "image/jpeg",
+          "image/png",
+          "image/webp"
+        ]
+      }
+    ],
+    "outputs": [
+      {
+        "kind": "file",
+        "label": "Cleaned image",
+        "downloadName": "{name}-cleaned.png",
+        "mimeType": "image/png"
+      },
+      {
+        "kind": "table",
+        "label": "Metadata found and removed"
+      }
+    ],
+    "states": {
+      "idle": "Full-width drop zone with a Choose file button; the result area is not drawn bef",
+      "working": "The file's name and thumbnail show while the report builds, step by step, in pla",
+      "success": "The metadata report lists each tag with its plain-language meaning, a yellow red",
+      "error": "The message names what went wrong beside the drop zone; the file stays so the visitor can retry.",
+      "empty": "Same as idle: the tool waits for a file."
+    },
+    "validation": [
+      {
+        "id": "max-size",
+        "rule": "File must be 25 MB or smaller",
+        "message": "That file is over 25 MB. Free single-file stripping covers images up to 25 MB; a Studio plan handles larger files."
+      }
+    ],
+    "limits": {
+      "maxInputBytes": 26214400,
+      "notes": "Single image, unlimited runs, no account; batch and video stripping are the paid plans' convenience features."
+    },
+    "telemetry": [
+      "task-start",
+      "task-complete",
+      "export"
+    ]
+  },
+  {
+    "id": "c2pa-scan",
+    "title": "Check a file for AI metadata",
+    "summary": "Read-only inspection: the same in-browser reader, preset to report only — it lists the C2PA content credentials, XMP, EXIF and IPTC blocks in a file and changes nothing.",
+    "operation": "file-transform",
+    "params": {
+      "targetMimeType": "image/png",
+      "targetExtension": "png",
+      "maxInputBytes": 26214400,
+      "acceptMimeTypes": [
+        "image/jpeg",
+        "image/png",
+        "image/webp"
+      ],
+      "rejectMessage": "This file type can't be read in your browser. Try a JPG, PNG or WebP image."
+    },
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "The file never leaves your browser. Nothing is uploaded.",
+    "inputs": [
+      {
+        "id": "file",
+        "kind": "file",
+        "label": "Drop a file to inspect, or choose one",
+        "required": true,
+        "accept": [
+          "image/jpeg",
+          "image/png",
+          "image/webp"
+        ]
+      }
+    ],
+    "outputs": [
+      {
+        "kind": "table",
+        "label": "Metadata report"
+      }
+    ],
+    "states": {
+      "idle": "Drop zone with a Choose file button, labelled as a read-only check.",
+      "working": "The file's name shows while the reader walks the file's blocks.",
+      "success": "The report lists every metadata block found with a plain-language meaning and wh",
+      "error": "The message names what went wrong beside the drop zone.",
+      "empty": "Same as idle."
+    },
+    "validation": [
+      {
+        "id": "max-size",
+        "rule": "File must be 25 MB or smaller",
+        "message": "That file is over 25 MB. The checker reads images up to 25 MB."
+      }
+    ],
+    "limits": {
+      "maxInputBytes": 26214400,
+      "notes": "Read-only: no file is modified or produced by the check itself."
+    },
+    "telemetry": [
+      "task-start",
+      "task-complete"
+    ]
+  }
+],
+  "toolSpecs": [],
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":["file-transform"],"requiresAuth":true,"requiresBilling":false},
+  "publicSalesAllowed": false,
+  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in","payment_platform"]},
+  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "demandSelectionHash": "bb3382a53fdb0720e7ce6f6f7d72f934c0a2544a1d7d0f7ae02d728a7633c0c9",
+  "assetPlan": [
+  {
+    "path": "/images/entities/price-today.svg",
+    "subject": "Price today",
+    "purpose": "",
+    "alt": "Price today",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Price today",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/images-per-batch.svg",
+    "subject": "Images per batch",
+    "purpose": "",
+    "alt": "Images per batch",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Images per batch",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/max-image-size.svg",
+    "subject": "Max image size",
+    "purpose": "",
+    "alt": "Max image size",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Max image size",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/video.svg",
+    "subject": "Video",
+    "purpose": "",
+    "alt": "Video",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Video",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/new-customer-intro-price.svg",
+    "subject": "New-customer intro price",
+    "purpose": "",
+    "alt": "New-customer intro price",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "New-customer intro price",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/c2pa-content-credentials.svg",
+    "subject": "C2PA / Content Credentials",
+    "purpose": "",
+    "alt": "C2PA / Content Credentials",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "c2pa-content-credentials",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/jumbf-container.svg",
+    "subject": "JUMBF",
+    "purpose": "",
+    "alt": "JUMBF",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "jumbf-container",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/xmp-metadata.svg",
+    "subject": "XMP metadata",
+    "purpose": "",
+    "alt": "XMP metadata",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "xmp-metadata",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/exif-metadata.svg",
+    "subject": "EXIF",
+    "purpose": "",
+    "alt": "EXIF",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "exif-metadata",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/iptc-metadata.svg",
+    "subject": "IPTC",
+    "purpose": "",
+    "alt": "IPTC",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "iptc-metadata",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  }
+],
+  "recipeCss": ":root{--background:#16181b;--surface:#202429;--surface-alt:#282d33;--text:#eceef1;--text-quiet:#b9bfc7;--accent:#f2c14e;--on-accent:#16181b;--line:#3a4048;--radius:6px;--radius-btn:6px;}body{background:var(--background);color:var(--text);font-family:'Hanken Grotesk',-apple-system,'Segoe UI',sans-serif;line-height:1.6;}h1,h2,h3{font-weight:600;letter-spacing:-0.01em;}code,.mono{font-family:ui-monospace,'SFMono-Regular',Menlo,monospace;font-size:0.9em;}a{color:var(--accent);}button.ss-primary{background:var(--accent);color:var(--on-accent);border-radius:var(--radius-btn);min-height:48px;font-weight:600;}button.ss-primary[aria-disabled='true']{opacity:0.55;}::selection{background:var(--accent);color:var(--on-accent);}:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}.redaction{position:relative;}.redaction::after{content:'';position:absolute;left:-2%;right:-2%;top:50%;height:0.45em;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform 400ms cubic-bezier(0.3,0,0.2,1);}.redaction.is-struck::after{transform:scaleX(1);}@media (prefers-reduced-motion: reduce){.redaction::after{transition:none;}}",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+  "executableCapabilityIds": [
+    "strip-labels",
+    "c2pa-scan"
+  ],
+  "authE2E": false,
+  "billingE2E": false,
+  "backendMode": "WORKER_REQUIRED"
+},
+  "fontLinks": ["https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700&display=swap"],
+  "ogImage": null,
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+  {
+    "title": "Tool",
+    "links": [
+      {
+        "label": "AI Label Remover",
+        "href": "/"
+      },
+      {
+        "label": "C2PA Checker",
+        "href": "/c2pa-checker/"
+      },
+      {
+        "label": "Pricing",
+        "href": "/pricing/"
+      }
+    ]
+  },
+  {
+    "title": "Trust",
+    "links": [
+      {
+        "label": "Contact",
+        "href": "/contact/"
+      },
+      {
+        "label": "Privacy",
+        "href": "/privacy/"
+      },
+      {
+        "label": "Terms",
+        "href": "/terms/"
+      }
+    ]
+  },
+  {
+    "title": "Legal",
+    "links": [
+      {
+        "label": "Cookies",
+        "href": "/cookies/"
+      },
+      {
+        "label": "Refund Policy",
+        "href": "/refund/"
+      }
+    ]
+  }
+],
+  "footerNote": "AI Label Remover is an independent site run by its owner and is not affiliated with Instagram, Meta, TikTok, YouTube or the C2PA. Stripping metadata removes AI labels only where a platform reads them from the file; results can vary."
+}

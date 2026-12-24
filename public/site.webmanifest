@@ -1,0 +1,16 @@
+{
+  "name": "AI Label Remover",
+  "short_name": "AI Label Remover",
+  "description": "Remove AI labels by stripping C2PA, EXIF, XMP and IPTC metadata right in your browser. Pixels unchanged, no upload, no sign-up, free.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#16181b",
+  "theme_color": "#16181b",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

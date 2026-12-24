@@ -1,0 +1,52 @@
+{
+  "title": "Contact AI Label Remover",
+  "description": "Write to the owner of AI Label Remover through the message form: a result that looks wrong, a billing question, or a privacy or deletion request.",
+  "h1": "Contact AI Label Remover",
+  "heroText": "This form goes straight to the owner. Include the details listed below for your kind of message and you will get a reply on the next working day.",
+  "ctas": [
+    {
+      "label": "See the plans",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-to-write",
+      "title": "What to include",
+      "body": "One message per topic, with the details that make it answerable on the first read.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "Say the file type, what the report showed, and what you expected. That is enough to reproduce the case."
+        },
+        {
+          "title": "Plans and billing",
+          "body": "Charges, renewals and cancelling: include the date and amount of the charge in question."
+        },
+        {
+          "title": "Privacy or deletion",
+          "body": "Ask what is stored or request deletion of your account data. [The privacy page](/privacy/) lists what the site keeps."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "What this site cannot help with",
+      "body": "The tool reads and strips file metadata only. It cannot appeal a platform decision about your account or content, and it is independent — not affiliated with Meta, TikTok or Google, and no endorsement by them is implied."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Contact AI Label Remover",
+    "author": {
+      "@type": "Organization",
+      "name": "AI Label Remover"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI Label Remover"
+    }
+  }
+}

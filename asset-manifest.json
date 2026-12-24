@@ -1,0 +1,15 @@
+{
+  "available": [
+    "/images/entities/price-today.svg",
+    "/images/entities/images-per-batch.svg",
+    "/images/entities/max-image-size.svg",
+    "/images/entities/video.svg",
+    "/images/entities/new-customer-intro-price.svg",
+    "/images/entities/c2pa-content-credentials.svg",
+    "/images/entities/jumbf-container.svg",
+    "/images/entities/xmp-metadata.svg",
+    "/images/entities/exif-metadata.svg",
+    "/images/entities/iptc-metadata.svg"
+  ],
+  "missing": []
+}
