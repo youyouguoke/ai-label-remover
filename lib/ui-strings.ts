@@ -32,6 +32,8 @@ const en = {
   chooseAnother: "Choose another file",
   trySample: "Try a labeled sample",
   sampleNote: "Sample generated for demonstration — it runs locally, in your browser.",
+  sampleOutput:
+    "Sample result: labeled-photo.jpg — C2PA verdict: labeled; the remover cuts 4 metadata blocks, pixels untouched.",
   reset: "Start over",
 
   // Scan tool (C2PA checker)

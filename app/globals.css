@@ -179,6 +179,25 @@ main p a, main li a, .ss-hero-intro a, .ss-lead a { text-decoration: underline; 
 .ss-faq, .ss-faq-item { border: none; }
 
 /* metadata report rows on the bench */
+.tool-sample-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2xs); margin-block: var(--space-xs) 0; }
+.tool-sample-note { width: 100%; margin: 0; color: var(--text-muted); font-size: var(--step--1); }
+
+/* Design floor: a page's h1 is a display headline, one step above body copy. */
+.ss-hero h1 { font-size: var(--step-4); }
+.alr-table { width: 100%; border-collapse: collapse; font-size: var(--step--1); }
+.alr-table th, .alr-table td { text-align: left; padding: var(--space-2xs) var(--space-xs); border-bottom: 1px solid var(--line); vertical-align: top; }
+.alr-table thead th { color: var(--text-muted); font-weight: 600; }
+.tool-demo-result {
+  flex: 1 1 100%;
+  margin: var(--space-2xs) 0 0;
+  padding: var(--space-2xs) var(--space-m);
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: var(--step--1);
+  white-space: pre-wrap;
+}
 .alr-report { font-variant-numeric: tabular-nums; }
 .alr-report table { width: 100%; border-collapse: collapse; }
 .alr-report th, .alr-report td {

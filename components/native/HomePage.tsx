@@ -35,7 +35,45 @@ export default function HomePage({ route, content }: NativeRouteProps) {
             );
           }
           return (
-            <Section key={section.id} id={section.id} title={section.title} lead={section.body ? <p>{md(section.body)}</p> : undefined}>
+            <Section
+              key={section.id}
+              id={section.id}
+              title={section.title}
+              lead={section.body ? <p>{md(section.body)}</p> : undefined}
+              aside={
+                section.id === "platform-labels" ? (
+                  <figure className="alr-figure">
+                    <table className="alr-table">
+                      <thead>
+                        <tr>
+                          <th scope="col">Metadata block</th>
+                          <th scope="col">What it carries</th>
+                          <th scope="col">After the strip</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td>C2PA content credentials</td>
+                          <td>Machine-readable provenance, incl. “generated with AI”</td>
+                          <td>Cut</td>
+                        </tr>
+                        <tr>
+                          <td>XMP</td>
+                          <td>Where the AI info tag platforms read is written</td>
+                          <td>Cut</td>
+                        </tr>
+                        <tr>
+                          <td>EXIF</td>
+                          <td>Camera and lens data the pixels still stand behind</td>
+                          <td>Left intact — the tool never fakes it</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                    {section.image ? <figcaption>{section.image.caption}</figcaption> : null}
+                  </figure>
+                ) : undefined
+              }
+            >
               {section.image ? (
                 <figure className="alr-figure">
                   <img src={section.image.src} alt={section.image.alt} loading="lazy" />

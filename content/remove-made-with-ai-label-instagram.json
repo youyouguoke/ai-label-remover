@@ -13,12 +13,12 @@
     {
       "id": "why-the-label-attaches",
       "title": "Why Instagram attaches the label",
-      "body": "Instagram's AI info label reads the file's own metadata: C2PA content credentials, XMP and EXIF blocks written by AI generators and editors. The trigger travels inside the file, not in Instagram's account settings — so no caption edit or setting toggle removes it, but cleaning the file before posting does."
+      "body": "Instagram's AI info label reads the file's own metadata: [C2PA content credentials](https://c2pa.org/), XMP and EXIF blocks written by AI generators and editors. The trigger travels inside the file, not in Instagram's account settings — so no caption edit or setting toggle removes it — to remove the made with AI label on Instagram, clean the file itself before you post."
     },
     {
-      "id": "strip-tool",
+      "id": "strip-your-file",
       "title": "Drop the flagged image in",
-      "body": "Use the strip tool below on the exact file that was flagged. It is the same in-browser engine as [the home tool](/) — no upload, no account — preset here for Instagram's made with AI label. A labeled example file is included so you can run the flow before using your own image."
+      "body": "It is the same in-browser engine as [the home tool](/), preset here for Instagram's made with AI label. A labeled example file is included so you can run the flow before using your own image."
     },
     {
       "id": "what-gets-stripped",
@@ -38,7 +38,7 @@
     {
       "id": "repost-steps",
       "title": "Re-posting on Instagram",
-      "body": "Download the clean file, then post it as a new post rather than editing the old one — Instagram fixes a flagged post's label server-side, so editing the existing post does not clear it. Delete or archive the old flagged post, whichever you prefer."
+      "body": "Download the clean file, then post it as a new post rather than editing the old one. Removing the made with AI label on Instagram only changes the file on your device; Instagram fixes a flagged post's label server-side, so editing the existing post does not clear it. Delete or archive the old flagged post, whichever you prefer."
     },
     {
       "id": "limits",
@@ -53,7 +53,7 @@
     {
       "id": "start",
       "title": "Strip your flagged image now",
-      "body": "Scroll back to the tool, drop in the image Instagram flagged, download the clean file, verify it in the checker — then post."
+      "body": "To remove the made with AI label on Instagram: scroll back to the tool, drop in the image Instagram flagged, download the clean file, verify it in the checker — then post it fresh."
     }
   ],
   "faq": [

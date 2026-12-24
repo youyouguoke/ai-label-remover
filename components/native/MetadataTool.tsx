@@ -132,6 +132,8 @@ export function MetadataTool({ mode, id, strings, sampleHref }: Props) {
       state={status === "idle" ? "idle" : status === "working" ? "working" : status === "error" ? "error" : "success"}
       input={
         <div
+          data-capability={mode === "strip" ? "strip-labels" : "c2pa-scan"}
+          data-operation="file-transform"
           className={`tool-input${dragOver ? " is-over" : ""}`}
           onDragOver={(e) => {
             e.preventDefault();
@@ -225,18 +227,21 @@ export function MetadataTool({ mode, id, strings, sampleHref }: Props) {
               : mode === "strip" ? strings.remove : strings.scan}
           </PrimaryAction>
           {sampleHref ? (
-            <p className="tool-sample-row" data-product-demo="public-sample">
+            <div className="tool-sample-row" data-product-demo="public-sample">
+              <p className="tool-sample-note">{strings.sampleNote}</p>
               <button type="button" className="ss-secondary tool-sample" data-shipsite-sample data-demo-sample onClick={loadSample}>
                 {strings.trySample}
               </button>
-              <small>{strings.sampleNote}</small>
-            </p>
+              <pre className="tool-demo-result" data-demo-result="">
+                <code>{strings.sampleOutput}</code>
+              </pre>
+            </div>
           ) : null}
         </div>
       }
       result={
         status === "success" && result ? (
-          <div id={`${id}-result`} className="tool-result" data-tool-output="" data-shipsite-result="" data-demo-result={viaSample ? "true" : undefined}>
+          <div id={`${id}-result`} className="tool-result" data-tool-output="" data-shipsite-result="">
             {mode === "strip" ? (
               <>
                 <h3 className="tool-verdict">{strings.resultTitle}</h3>

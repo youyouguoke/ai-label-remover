@@ -29,12 +29,29 @@ export default function RemoveInstagramPage({ route, content }: NativeRouteProps
         </HeroTool>
 
         {(content.sections ?? []).map((section) => {
-          if (section.id === "strip-tool") {
+          if (section.id === "strip-your-file") {
             return (
               <Section key={section.id} id={section.id} title={section.title} lead={<p>{md(section.body)}</p>}>
                 <p className="ss-smallprint">
                   Flagged elsewhere instead? <a href="/c2pa-checker/">Read the file&apos;s metadata first</a> in the C2PA checker.
                 </p>
+              </Section>
+            );
+          }
+          if (section.id === "why-the-label-attaches") {
+            return (
+              <Section key={section.id} id={section.id} title={section.title} lead={<p>{md(section.body)}</p>}
+                aside={
+                  <table className="alr-table">
+                    <thead><tr><th scope="col">Metadata block</th><th scope="col">What Instagram reads from it</th></tr></thead>
+                    <tbody>
+                      <tr><td>C2PA / JUMBF</td><td>Content credentials naming the AI generator</td></tr>
+                      <tr><td>XMP</td><td>Generator and edit history tags</td></tr>
+                      <tr><td>EXIF</td><td>Software and camera software strings</td></tr>
+                    </tbody>
+                  </table>
+                }>
+                {null}
               </Section>
             );
           }
@@ -55,9 +72,9 @@ export default function RemoveInstagramPage({ route, content }: NativeRouteProps
 
         {verifyCta ? (
           <Closing
-            id="verify"
+            id="download-clean"
             title={verifyCta.label}
-            line={<p>After the strip, run the clean file through <a href="/c2pa-checker/">the C2PA checker</a> to confirm no markers remain before you post.</p>}
+            line={<p>Your clean file is downloaded and verified — the last step is posting it fresh on Instagram.</p>}
             action={<a className="ss-primary" href={verifyCta.href}>{verifyCta.label}</a>}
           />
         ) : null}
