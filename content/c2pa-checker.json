@@ -36,7 +36,7 @@
         },
         {
           "title": "Platforms read them",
-          "body": "When Instagram or TikTok decides a post was made with AI, the metadata inside the file is one of the things it can read. The [Content Credentials site](https://contentcredentials.org/) shows how platforms display those labels."
+          "body": "When Instagram or TikTok decides a post was made with AI, the metadata inside the file is one of the things it can read. The [Content Credentials site](https://contentcredentials.org/) shows how platforms display those labels. When the flagged file is an Instagram post, [remove the made with AI label on Instagram](/remove-made-with-ai-label-instagram/) strips that metadata first, then check it here."
         },
         {
           "title": "Published openly",

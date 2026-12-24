@@ -87,7 +87,7 @@ export default function C2paCheckerPage({ route, content }: NativeRouteProps) {
         <Closing
           id="check"
           title="Check a file now"
-          line={<p>Drop any JPG, PNG or WebP above and read the report in your browser — nothing uploads.</p>}
+          line={<p>Drop any JPG, PNG or WebP above and read the report in your browser — nothing uploads. Posting to Instagram? <a href="/remove-made-with-ai-label-instagram/">Remove the made with AI label first</a>, then verify here.</p>}
           action={<a className="ss-primary" href="#tool">Check a file now</a>}
         />
       </main>

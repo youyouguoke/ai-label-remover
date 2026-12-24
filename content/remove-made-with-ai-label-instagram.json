@@ -1,0 +1,77 @@
+{
+  "title": "Remove Made With AI Label on Instagram – AI Label Remover",
+  "description": "Strip the C2PA, XMP and EXIF metadata that triggers Instagram's made with AI label, in your browser with no upload, then verify the clean file before re-posting.",
+  "h1": "Remove the Made With AI Label on Instagram",
+  "heroText": "Drop the flagged image below to strip the metadata Instagram reads — it happens in your browser, the file never leaves your device, and the answers to everything else are under the tool.",
+  "ctas": [
+    {
+      "label": "Verify the clean file",
+      "href": "/c2pa-checker/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "why-the-label-attaches",
+      "title": "Why Instagram attaches the label",
+      "body": "Instagram's AI info label reads the file's own metadata: C2PA content credentials, XMP and EXIF blocks written by AI generators and editors. The trigger travels inside the file, not in Instagram's account settings — so no caption edit or setting toggle removes it, but cleaning the file before posting does."
+    },
+    {
+      "id": "strip-tool",
+      "title": "Drop the flagged image in",
+      "body": "Use the strip tool below on the exact file that was flagged. It is the same in-browser engine as [the home tool](/) — no upload, no account — preset here for Instagram's made with AI label. A labeled example file is included so you can run the flow before using your own image."
+    },
+    {
+      "id": "what-gets-stripped",
+      "title": "What gets stripped",
+      "body": "After stripping, the before-and-after report lists every removed metadata block. Here is the sample file's report:",
+      "items": [
+        {
+          "title": "Before",
+          "body": "C2PA/JUMBF content credentials (c2pa, jumbf blocks), XMP packet with generator history, EXIF block with software tags."
+        },
+        {
+          "title": "After",
+          "body": "All listed blocks removed. Pixels byte-identical to the original — the report's per-pixel check confirms it."
+        }
+      ]
+    },
+    {
+      "id": "repost-steps",
+      "title": "Re-posting on Instagram",
+      "body": "Download the clean file, then post it as a new post rather than editing the old one — Instagram fixes a flagged post's label server-side, so editing the existing post does not clear it. Delete or archive the old flagged post, whichever you prefer."
+    },
+    {
+      "id": "limits",
+      "title": "What no remover can promise",
+      "body": "Platform signals beyond file metadata — reports on your post, or later platform-side detection — can still lead a post to be labeled. Stripping the file gives you the best shot at a clean post, but the tool does not guarantee a label-free post."
+    },
+    {
+      "id": "verify",
+      "title": "Verify before you post",
+      "body": "Before re-posting, run the downloaded file through [the C2PA checker](/c2pa-checker/) to confirm no C2PA markers remain. This step is required: it takes seconds and closes the loop on your own file."
+    },
+    {
+      "id": "start",
+      "title": "Strip your flagged image now",
+      "body": "Scroll back to the tool, drop in the image Instagram flagged, download the clean file, verify it in the checker — then post."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does editing the caption or the Instagram AI label setting remove the label?",
+      "answer": "No. The label reads the file's own metadata — C2PA, XMP and EXIF — so only a cleaned file posted fresh changes what Instagram reads."
+    },
+    {
+      "question": "Does re-saving the image via screenshot or platform export clear the metadata?",
+      "answer": "It is unreliable. A screenshot can strip some blocks but may add its own metadata, and platform exports can preserve or reintroduce markers. A deliberate strip is the dependable route."
+    },
+    {
+      "question": "Does the strip change image quality?",
+      "answer": "No. The pixels stay byte-identical — the before-and-after report's per-pixel check confirms it on every file."
+    },
+    {
+      "question": "Does it work for videos?",
+      "answer": "This page is for single images. Video stripping exists on the site under the Creator and Studio plans."
+    }
+  ]
+}

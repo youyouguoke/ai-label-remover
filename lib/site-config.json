@@ -238,6 +238,17 @@
       "copyContractRef": "copy:83c7fa571fe92f644e056bedbbc35e3e735f7a5855fb8ba69635cd4b8201d568",
       "verdict": "not_applicable",
       "lastModified": "2026-12-24"
+    },
+    {
+      "path": "/remove-made-with-ai-label-instagram/",
+      "contentKey": "remove-made-with-ai-label-instagram",
+      "role": "tool_variant",
+      "title": "Remove Made With AI Label on Instagram",
+      "description": "Strip the C2PA, XMP and EXIF metadata that triggers Instagram's made with AI label, in your browser with no upload, then verify the clean file before re-posting.",
+      "index": true,
+      "navLabel": "Instagram AI label",
+      "lastModified": "2026-12-24",
+      "canonical": "/remove-made-with-ai-label-instagram/"
     }
   ],
   "nav": [
@@ -252,6 +263,10 @@
     {
       "label": "C2PA Checker",
       "href": "/c2pa-checker/"
+    },
+    {
+      "label": "Instagram AI label",
+      "href": "/remove-made-with-ai-label-instagram/"
     }
   ],
   "navGroups": [],
