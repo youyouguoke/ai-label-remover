@@ -35,7 +35,7 @@ export default function ContactPage({ route, content }: NativeRouteProps) {
         <Closing
           id="back"
           title="Back to the tool"
-          line={<p>The remover and the checker both run in your browser, free for a single image.</p>}
+          line={<>The remover and the checker both run in your browser, free for a single image.</>}
           action={<a className="ss-secondary" href="/#tool">Strip the metadata now</a>}
         />
       </main>

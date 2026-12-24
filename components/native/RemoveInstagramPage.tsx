@@ -74,7 +74,7 @@ export default function RemoveInstagramPage({ route, content }: NativeRouteProps
           <Closing
             id="download-clean"
             title={verifyCta.label}
-            line={<p>Your clean file is downloaded and verified — the last step is posting it fresh on Instagram.</p>}
+            line={<>Your clean file is downloaded and verified — the last step is posting it fresh on Instagram.</>}
             action={<a className="ss-primary" href={verifyCta.href}>{verifyCta.label}</a>}
           />
         ) : null}

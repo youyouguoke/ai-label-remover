@@ -45,7 +45,7 @@ export function LegalPage({ route, content }: NativeRouteProps) {
           <Closing
             id="back"
             title="Back to the tool"
-            line={<p>The remover and the checker both run in your browser, free for a single image.</p>}
+            line={<>The remover and the checker both run in your browser, free for a single image.</>}
             action={<a className={back.primary ? "ss-primary" : "ss-secondary"} href={back.href}>{back.label}</a>}
           />
         ) : null}

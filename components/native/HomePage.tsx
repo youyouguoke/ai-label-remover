@@ -96,7 +96,7 @@ export default function HomePage({ route, content }: NativeRouteProps) {
         <Closing
           id="start"
           title={content.sections?.find((s) => s.id === "start")?.title}
-          line={<p>{md(content.sections?.find((s) => s.id === "start")?.body ?? "")}</p>}
+          line={<>{md(content.sections?.find((s) => s.id === "start")?.body ?? "")}</>}
           action={
             <a className="ss-primary" href="#tool">
               {content.ctas?.find((c) => c.primary)?.label ?? "Strip the metadata now"}
