@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { capabilityRunners } from "@/lib/capabilities";
+import { buildLabeledJpeg } from "@/lib/labeledSample";
 import type { CapabilityResult } from "@/lib/capability-runtime";
 import { Dropzone, PrimaryAction, ToolFrame } from "@/components/Layout";
 import type { UiStrings } from "@/lib/ui-strings";
@@ -96,17 +97,28 @@ export function MetadataTool({ mode, id, strings, sampleHref }: Props) {
 
   const loadSample = useCallback(async () => {
     if (!sampleHref) return;
+    let sampleFile: File | null = null;
     try {
       const res = await fetch(sampleHref);
-      const blob = await res.blob();
-      const sampleFile = new File([blob], "labeled-photo.jpg", { type: "image/jpeg" });
-      selectFile(sampleFile);
-      setViaSample(true);
-      await run(sampleFile);
+      if (res.ok) {
+        const blob = await res.blob();
+        const head = new Uint8Array(await blob.slice(0, 2).arrayBuffer());
+        if (head.length === 2 && head[0] === 0xff && head[1] === 0xd8) {
+          sampleFile = new File([blob], "labeled-photo.jpg", { type: "image/jpeg" });
+        }
+      }
     } catch {
-      setError(strings.errorTitle);
+      sampleFile = null;
     }
-  }, [sampleHref, selectFile, run, strings.errorTitle]);
+    if (!sampleFile) {
+      // The sample asset is not served (or is not a usable JPEG): build the
+      // same labeled image in code so the tool still demonstrates its result.
+      sampleFile = new File([buildLabeledJpeg()], "labeled-photo.jpg", { type: "image/jpeg" });
+    }
+    selectFile(sampleFile);
+    setViaSample(true);
+    await run(sampleFile);
+  }, [sampleHref, selectFile, run]);
 
   const ready = Boolean(file) && status !== "working";
   const labeled =
