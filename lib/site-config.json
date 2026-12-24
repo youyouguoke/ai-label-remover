@@ -47,8 +47,8 @@
     {
       "path": "/pricing/",
       "contentKey": "pricing",
-      "title": "Pricing – AI Label Remover",
-      "description": "Free single-image stripping in your browser; Creator from $7 a month for batches and video; Studio for daily, multi-platform output. Cancel anytime.",
+      "title": "AI Label Remover Pricing – Free vs Paid Plans",
+      "description": "AI label remover pricing at a glance: strip AI labels free in your browser for one image; Creator from $7/month (batches, video); Studio $19/month for daily multi-platform output. Cancel anytime.",
       "index": true,
       "canonical": "/pricing/",
       "navLabel": "Pricing",

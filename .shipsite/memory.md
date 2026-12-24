@@ -17,7 +17,7 @@ _(none yet)_
 _(none yet)_
 
 ## Open issues
-_(none yet)_
+- 2026-12-24 · QA keeps finding: product-readiness: no executable capability surface — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_847e467d-ec9-infra-qa)
 
 ## Lessons
 - 2026-12-24 · 本站 render_draft 无法执行（站长未开云浏览器额度 owner_browser_unavailable）；首页草稿以 self_check_draft 三态自检代替渲染验证，勿再重试渲染浪费回合。 — why: t1.6 渲染两次被平台拦截；草稿已保存且 h1 修正，check_design 通过。 (from run_f350c314-95c-design)
