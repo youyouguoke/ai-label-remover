@@ -29,8 +29,8 @@ function DataTable({ table }: { table: PageTable }) {
   );
 }
 
-function ComingSoon({ label }: { label: string }) {
-  return <span className="ss-soon">{label} — coming soon</span>;
+function PlansNote() {
+  return <p className="ss-soon">All paid plans are coming soon — checkout opens when payments go live. The free tool needs no plan.</p>;
 }
 
 export default function PricingPage({ route, content }: NativeRouteProps) {
@@ -52,16 +52,17 @@ export default function PricingPage({ route, content }: NativeRouteProps) {
 
         {plans ? (
           <Section id={plans.id} title={plans.title}>
+            <PlansNote />
             <Plans
               periods={{ month: "Monthly", year: "Yearly", label: "Billing period" }}
               defaultPeriod="month"
             >
               {[
                 { billing: undefined, name: "Free", price: "$0", period: "forever", terms: "No account, no card.", features: ["Single images (JPG/PNG/WebP, up to 25 MB)", "Stripped in your browser, pixels untouched", "Before/after metadata report on every file"], action: null, featured: false },
-                { billing: "month", name: "Creator", price: "$1", period: "first month, then $7/mo", terms: "Intro price for new customers, then the regular price.", features: ["Batch-strip up to 50 images in one drop", "MP4/MOV video up to 10 min / 500 MB per file", "Images up to 100 MB", "Same in-browser privacy"], action: <ComingSoon label="Subscribe to Creator" />, featured: true },
-                { billing: "year", name: "Creator yearly", price: "$5.83", period: "per month, billed $70 yearly", terms: "Save 17% against monthly. A full year of everything in Creator.", features: ["Everything in Creator, for a full year — same limits, one payment."], action: <ComingSoon label="Subscribe to Creator yearly" />, featured: false },
-                { billing: "month", name: "Studio", price: "$19", period: "per month", terms: "For daily, multi-platform output.", features: ["Up to 200 images per batch", "Video up to 30 min / 1 GB per file", "Images up to 300 MB"], action: <ComingSoon label="Subscribe to Studio" />, featured: false },
-                { billing: "year", name: "Studio yearly", price: "$15.83", period: "per month, billed $190 yearly", terms: "Save 17% against monthly. A full year of everything in Studio.", features: ["Everything in Studio, for a full year — same limits, one payment."], action: <ComingSoon label="Subscribe to Studio yearly" />, featured: false },
+                { billing: "month", name: "Creator", price: "$1", period: "first month, then $7/mo", terms: "Intro price for new customers, then the regular price.", features: ["Batch-strip up to 50 images in one drop", "MP4/MOV video up to 10 min / 500 MB per file", "Images up to 100 MB", "Same in-browser privacy"], action: null, featured: true },
+                { billing: "year", name: "Creator yearly", price: "$5.83", period: "per month, billed $70 yearly", terms: "Save 17% against monthly. A full year of everything in Creator.", features: ["12 months for the price of 10."], action: null, featured: false },
+                { billing: "month", name: "Studio", price: "$19", period: "per month", terms: "For daily, multi-platform output.", features: ["Up to 200 images per batch", "Video up to 30 min / 1 GB per file", "Images up to 300 MB"], action: null, featured: false },
+                { billing: "year", name: "Studio yearly", price: "$15.83", period: "per month, billed $190 yearly", terms: "Save 17% against monthly. A full year of everything in Studio.", features: ["12 months for the price of 10."], action: null, featured: false },
               ].map((plan) => (
                 <PlanCard
                   key={plan.name}
