@@ -14,10 +14,10 @@ export default function ContactPage({ route, content }: NativeRouteProps) {
       <a className="ss-skip" href="#main">Skip to content</a>
       <SiteHeader config={siteConfig} currentPath={route.path} />
       <main id="main">
-        <Section id="top" title={content.h1} lead={<p>{md(content.heroText)}</p>} className="ss-page-head" />
+        <Section id="top" title={content.h1} lead={md(content.heroText)} className="ss-page-head" />
 
         {whatToWrite ? (
-          <Section id={whatToWrite.id} title={whatToWrite.title} lead={<p>{md(whatToWrite.body)}</p>}>
+          <Section id={whatToWrite.id} title={whatToWrite.title} lead={md(whatToWrite.body)}>
             <Points items={(whatToWrite.items ?? []).map((item) => ({ key: item.title, title: item.title, text: item.body }))} />
           </Section>
         ) : null}

@@ -29,7 +29,7 @@ export default function HomePage({ route, content }: NativeRouteProps) {
         {(content.sections ?? []).filter((section) => section.id !== "start").map((section) => {
           if (section.id === "how-it-works" && section.steps) {
             return (
-              <Section key={section.id} id={section.id} title={section.title} lead={<p>{md(section.body)}</p>}>
+              <Section key={section.id} id={section.id} title={section.title} lead={md(section.body)}>
                 <Points ordered items={section.steps.map((s) => ({ key: s.title, title: s.title, text: s.body }))} />
               </Section>
             );
@@ -39,7 +39,7 @@ export default function HomePage({ route, content }: NativeRouteProps) {
               key={section.id}
               id={section.id}
               title={section.title}
-              lead={section.body ? <p>{md(section.body)}</p> : undefined}
+              lead={section.body ? md(section.body) : undefined}
               aside={
                 section.id === "platform-labels" ? (
                   <figure className="alr-figure">

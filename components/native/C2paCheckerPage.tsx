@@ -64,13 +64,13 @@ export default function C2paCheckerPage({ route, content }: NativeRouteProps) {
           }
           if (section.id === readResults?.id && section.items) {
             return (
-              <Section key={section.id} id={readResults.id} title={section.title} lead={<p>{md(section.body)}</p>}>
+              <Section key={section.id} id={readResults.id} title={section.title} lead={md(section.body)}>
                 <Points items={section.items.map((item) => ({ key: item.title, title: item.title, text: item.body }))} />
               </Section>
             );
           }
           return (
-            <Section key={section.id} id={section.id} title={section.title} lead={section.body ? <p>{md(section.body)}</p> : undefined}>
+            <Section key={section.id} id={section.id} title={section.title} lead={section.body ? md(section.body) : undefined}>
               {section.items?.length ? (
                 <Points items={section.items.map((item) => ({ key: item.title, title: item.title, text: item.body }))} />
               ) : null}

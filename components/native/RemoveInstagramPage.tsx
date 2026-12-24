@@ -31,7 +31,7 @@ export default function RemoveInstagramPage({ route, content }: NativeRouteProps
         {(content.sections ?? []).map((section) => {
           if (section.id === "strip-your-file") {
             return (
-              <Section key={section.id} id={section.id} title={section.title} lead={<p>{md(section.body)}</p>}>
+              <Section key={section.id} id={section.id} title={section.title} lead={md(section.body)}>
                 <p className="ss-smallprint">
                   Flagged elsewhere instead? <a href="/c2pa-checker/">Read the file&apos;s metadata first</a> in the C2PA checker.
                 </p>
@@ -40,7 +40,7 @@ export default function RemoveInstagramPage({ route, content }: NativeRouteProps
           }
           if (section.id === "why-the-label-attaches") {
             return (
-              <Section key={section.id} id={section.id} title={section.title} lead={<p>{md(section.body)}</p>}
+              <Section key={section.id} id={section.id} title={section.title} lead={md(section.body)}
                 aside={
                   <table className="alr-table">
                     <thead><tr><th scope="col">Metadata block</th><th scope="col">What Instagram reads from it</th></tr></thead>
@@ -56,7 +56,7 @@ export default function RemoveInstagramPage({ route, content }: NativeRouteProps
             );
           }
           return (
-            <Section key={section.id} id={section.id} title={section.title} lead={section.body ? <p>{md(section.body)}</p> : undefined}>
+            <Section key={section.id} id={section.id} title={section.title} lead={section.body ? md(section.body) : undefined}>
               {section.items?.length ? (
                 <Points items={section.items.map((item) => ({ key: item.title, title: item.title, text: item.body }))} />
               ) : null}

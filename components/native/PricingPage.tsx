@@ -48,7 +48,7 @@ export default function PricingPage({ route, content }: NativeRouteProps) {
       <a className="ss-skip" href="#main">Skip to content</a>
       <SiteHeader config={siteConfig} currentPath={route.path} />
       <main id="main">
-        <Section id="top" title={content.h1} lead={<p>{md(content.heroText)}</p>} className="ss-page-head" />
+        <Section id="top" title={content.h1} lead={md(content.heroText)} className="ss-page-head" />
 
         {plans ? (
           <Section id={plans.id} title={plans.title}>

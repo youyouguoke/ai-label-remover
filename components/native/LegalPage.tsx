@@ -19,7 +19,7 @@ export function LegalPage({ route, content }: NativeRouteProps) {
       <a className="ss-skip" href="#main">Skip to content</a>
       <SiteHeader config={siteConfig} currentPath={route.path} />
       <main id="main" className="ss-prose">
-        <Section id="top" title={content.h1} lead={content.heroText ? <p>{md(content.heroText)}</p> : undefined} className="ss-page-head" />
+        <Section id="top" title={content.h1} lead={content.heroText ? md(content.heroText) : undefined} className="ss-page-head" />
         {(content.sections ?? []).map((section) => (
           <Section key={section.id} id={section.id} title={section.title}>
             <p>{md(section.body)}</p>
