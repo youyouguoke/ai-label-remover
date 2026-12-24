@@ -26,6 +26,7 @@ export function MetadataTool({ mode, id, strings, sampleHref }: Props) {
   const [zoom, setZoom] = useState(1);
   const [offset, setOffset] = useState({ x: 0, y: 0 });
   const [dragOver, setDragOver] = useState(false);
+  const [viaSample, setViaSample] = useState(false);
   const previewUrl = useRef<string | null>(null);
   const drag = useRef<{ x: number; y: number } | null>(null);
 
@@ -47,6 +48,7 @@ export function MetadataTool({ mode, id, strings, sampleHref }: Props) {
       setError("");
       setZoom(1);
       setOffset({ x: 0, y: 0 });
+      setViaSample(false);
       if (next.type.startsWith("image/")) {
         previewUrl.current = URL.createObjectURL(next);
         setPreviewTick((t) => t + 1);
@@ -56,14 +58,15 @@ export function MetadataTool({ mode, id, strings, sampleHref }: Props) {
   );
   const [, setPreviewTick] = useState(0);
 
-  const run = useCallback(async () => {
-    if (!file || status === "working") return;
+  const run = useCallback(async (target?: File) => {
+    const source = target ?? file;
+    if (!source || status === "working") return;
     setStatus("working");
     setError("");
     try {
       const runner = capabilityRunners[mode === "strip" ? "strip-labels" : "c2pa-scan"];
       const res = await runner(
-        { file },
+        { file: source },
         { params: { mode: mode === "inspect" ? "inspect" : "strip" } },
       );
       if (res.status === "success") {
@@ -81,7 +84,6 @@ export function MetadataTool({ mode, id, strings, sampleHref }: Props) {
       setStatus("error");
     }
   }, [file, id, mode, status, strings.errorTitle]);
-
   const reset = useCallback(() => {
     revoke();
     setFile(null);
@@ -97,11 +99,14 @@ export function MetadataTool({ mode, id, strings, sampleHref }: Props) {
     try {
       const res = await fetch(sampleHref);
       const blob = await res.blob();
-      selectFile(new File([blob], "labeled-photo.jpg", { type: "image/jpeg" }));
+      const sampleFile = new File([blob], "labeled-photo.jpg", { type: "image/jpeg" });
+      selectFile(sampleFile);
+      setViaSample(true);
+      await run(sampleFile);
     } catch {
       setError(strings.errorTitle);
     }
-  }, [sampleHref, selectFile, strings.errorTitle]);
+  }, [sampleHref, selectFile, run, strings.errorTitle]);
 
   const ready = Boolean(file) && status !== "working";
   const labeled =
@@ -198,7 +203,7 @@ export function MetadataTool({ mode, id, strings, sampleHref }: Props) {
             <p className="ss-error" role="alert">{error}</p>
           ) : null}
           <PrimaryAction
-            onClick={run}
+            onClick={() => void run()}
             aria-disabled={!ready}
             hint={strings.notReadyHint}
             aria-busy={status === "working"}
@@ -208,8 +213,8 @@ export function MetadataTool({ mode, id, strings, sampleHref }: Props) {
               : mode === "strip" ? strings.remove : strings.scan}
           </PrimaryAction>
           {sampleHref ? (
-            <p className="tool-sample-row">
-              <button type="button" className="ss-secondary tool-sample" data-shipsite-sample onClick={loadSample}>
+            <p className="tool-sample-row" data-product-demo="public-sample">
+              <button type="button" className="ss-secondary tool-sample" data-shipsite-sample data-demo-sample onClick={loadSample}>
                 {strings.trySample}
               </button>
               <small>{strings.sampleNote}</small>
@@ -219,7 +224,7 @@ export function MetadataTool({ mode, id, strings, sampleHref }: Props) {
       }
       result={
         status === "success" && result ? (
-          <div id={`${id}-result`} className="tool-result" data-tool-output="" data-shipsite-result="">
+          <div id={`${id}-result`} className="tool-result" data-tool-output="" data-shipsite-result="" data-demo-result={viaSample ? "true" : undefined}>
             {mode === "strip" ? (
               <>
                 <h3 className="tool-verdict">{strings.resultTitle}</h3>

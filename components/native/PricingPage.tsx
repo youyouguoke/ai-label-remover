@@ -100,7 +100,7 @@ export default function PricingPage({ route, content }: NativeRouteProps) {
         <Closing
           id="start"
           title="Try it before you pay"
-          line={<p>Single-image stripping is free and needs no account. A plan only starts when you clean many files at once or work with video.</p>}
+          line={<p>Drop one image in and you will see the clean file before anything is asked of you — no account, nothing leaves your device.</p>}
           action={<a className="ss-secondary" href="/#tool">Strip a single image free</a>}
         />
       </main>

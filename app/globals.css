@@ -206,6 +206,21 @@ main p a, main li a, .ss-hero-intro a, .ss-lead a { text-decoration: underline; 
   padding: 1.1rem 1.25rem;
 }
 
+/* reading rhythm: one space between sibling sections */
+main > section.ss-section + section.ss-section { margin-top: var(--space-section); }
+
+/* lists breathe */
+main ul > li + li { margin-top: 0.4em; }
+
+/* one reading measure for prose */
+main p, main li { max-width: 72ch; }
+
+/* figures never overflow */
+.alr-figure img { max-width: 100%; height: auto; }
+
+/* table headers don't wrap mid-word on phones */
+.ss-table th { white-space: nowrap; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }

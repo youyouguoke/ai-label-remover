@@ -70,8 +70,10 @@ export default function C2paCheckerPage({ route, content }: NativeRouteProps) {
             );
           }
           return (
-            <Section key={section.id} id={section.id} title={section.title}>
-              <p>{md(section.body)}</p>
+            <Section key={section.id} id={section.id} title={section.title} lead={section.body ? <p>{md(section.body)}</p> : undefined}>
+              {section.items?.length ? (
+                <Points items={section.items.map((item) => ({ key: item.title, title: item.title, text: item.body }))} />
+              ) : null}
             </Section>
           );
         })}

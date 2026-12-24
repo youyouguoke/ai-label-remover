@@ -17,14 +17,32 @@
   ],
   "sections": [
     {
-      "id": "tool",
+      "id": "read-in-browser",
       "title": "Read a file in your browser",
       "body": "Drag in any JPG, PNG or WebP and the report builds on the spot. Nothing uploads — [this site's data practices](/privacy/) say what is stored, which is nothing about your files."
     },
     {
       "id": "what-c2pa-is",
       "title": "What C2PA metadata is",
-      "body": "C2PA is an open standard for content credentials: signed facts about how a file was made, attached by credentialed cameras and by today's AI generators. The credentials travel inside the file in JUMBF containers and are often mirrored in XMP metadata, so they survive normal editing and re-saving. When Instagram or TikTok decides a post was made with AI, the metadata inside the file is one of the things it can read. Checking before posting tells you what that machinery will see. The standard is published openly by the [C2PA coalition](https://c2pa.org/)."
+      "body": "Checking before posting tells you what that machinery will see — the C2PA checker above reads it in your browser, one file at a time.",
+      "items": [
+        {
+          "title": "Signed content credentials",
+          "body": "C2PA is an open standard for content credentials: signed facts about how a file was made, attached by credentialed cameras and by today's AI generators."
+        },
+        {
+          "title": "They travel inside the file",
+          "body": "The credentials travel inside the file in JUMBF containers and are often mirrored in XMP metadata, so they survive normal editing and re-saving."
+        },
+        {
+          "title": "Platforms read them",
+          "body": "When Instagram or TikTok decides a post was made with AI, the metadata inside the file is one of the things it can read. The [Content Credentials site](https://contentcredentials.org/) shows how platforms display those labels."
+        },
+        {
+          "title": "Published openly",
+          "body": "The standard is published openly by the [C2PA coalition](https://c2pa.org/)."
+        }
+      ]
     },
     {
       "id": "metadata-types",
@@ -108,8 +126,7 @@
             "observedAt": "2026-12-24",
             "sourceUrl": "https://github.com/scorpioboyznex/metaclean"
           }
-        ],
-        "lastCheckedAt": "2026-12-24"
+        ]
       }
     },
     {
@@ -138,7 +155,21 @@
     {
       "id": "check-or-strip",
       "title": "Check first, or strip first",
-      "body": "If the file is your own AI output, strip it and check the result. If it came from somewhere else — a stock file, a client drop — check first to see what you would be posting. The checker is free, so guessing is never necessary. When a report shows credentials you want gone, [the remover on the home page](/) cuts them out in the same browser session."
+      "body": "The checker is free, so guessing is never necessary. A C2PA checker that runs in your browser can inspect a file as often as you like before anything is posted.",
+      "items": [
+        {
+          "title": "Your own AI output",
+          "body": "Strip it, then check the result."
+        },
+        {
+          "title": "A file from somewhere else",
+          "body": "If it came from elsewhere — a stock file, a client drop — check first to see what you would be posting."
+        },
+        {
+          "title": "Credentials you want gone",
+          "body": "When a report shows credentials you want gone, [the remover on the home page](/) cuts them out in the same browser session."
+        }
+      ]
     }
   ],
   "faq": [

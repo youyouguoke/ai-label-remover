@@ -1,1 +1,28 @@
-{}
+{
+  "/images/metadata-layers.png": {
+    "width": 960,
+    "height": 540,
+    "variants": [
+      {
+        "src": "/images/derived/metadata-layers.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/metadata-layers.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/metadata-layers.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/metadata-layers.w960.webp",
+        "width": 960,
+        "format": "webp"
+      }
+    ]
+  }
+}

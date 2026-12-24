@@ -26,7 +26,7 @@ export default function HomePage({ route, content }: NativeRouteProps) {
           <MetadataTool mode="strip" id="strip-tool" strings={strings} sampleHref="/samples/labeled-photo.jpg" />
         </HeroTool>
 
-        {(content.sections ?? []).map((section) => {
+        {(content.sections ?? []).filter((section) => section.id !== "start").map((section) => {
           if (section.id === "how-it-works" && section.steps) {
             return (
               <Section key={section.id} id={section.id} title={section.title} lead={<p>{md(section.body)}</p>}>
@@ -35,8 +35,16 @@ export default function HomePage({ route, content }: NativeRouteProps) {
             );
           }
           return (
-            <Section key={section.id} id={section.id} title={section.title}>
-              <p>{md(section.body)}</p>
+            <Section key={section.id} id={section.id} title={section.title} lead={section.body ? <p>{md(section.body)}</p> : undefined}>
+              {section.image ? (
+                <figure className="alr-figure">
+                  <img src={section.image.src} alt={section.image.alt} loading="lazy" />
+                  {section.image.caption ? <figcaption>{section.image.caption}</figcaption> : null}
+                </figure>
+              ) : null}
+              {section.items?.length ? (
+                <Points items={section.items.map((item) => ({ key: item.title, title: item.title, text: item.body }))} />
+              ) : null}
             </Section>
           );
         })}
