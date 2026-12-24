@@ -1,4 +1,5 @@
 import { Section, Closing, Faq } from "@/components/Layout";
+import { siteConfig } from "@/lib/site-config";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { md } from "@/lib/copy";
 import type { NativeRouteProps } from "./registry";
@@ -16,7 +17,7 @@ export function LegalPage({ route, content }: NativeRouteProps) {
   return (
     <div className="page page-legal">
       <a className="ss-skip" href="#main">Skip to content</a>
-      <SiteHeader path={route.path} />
+      <SiteHeader config={siteConfig} currentPath={route.path} />
       <main id="main" className="ss-prose">
         <Section id="top" title={content.h1} lead={content.heroText ? <p>{md(content.heroText)}</p> : undefined} className="ss-page-head" />
         {(content.sections ?? []).map((section) => (

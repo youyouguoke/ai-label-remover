@@ -1,4 +1,5 @@
 import { Section, Points, Closing } from "@/components/Layout";
+import { siteConfig } from "@/lib/site-config";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { md } from "@/lib/copy";
 import type { NativeRouteProps } from "./registry";
@@ -11,7 +12,7 @@ export default function ContactPage({ route, content }: NativeRouteProps) {
   return (
     <div className="page page-contact">
       <a className="ss-skip" href="#main">Skip to content</a>
-      <SiteHeader path={route.path} />
+      <SiteHeader config={siteConfig} currentPath={route.path} />
       <main id="main">
         <Section id="top" title={content.h1} lead={<p>{md(content.heroText)}</p>} className="ss-page-head" />
 

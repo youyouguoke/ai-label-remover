@@ -7,34 +7,22 @@
     {
       "label": "Subscribe to Creator",
       "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "creator",
-      "provider": "stripe"
+      "primary": true
     },
     {
       "label": "Subscribe to Creator yearly",
       "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "creator-annual",
-      "provider": "stripe"
+      "primary": false
     },
     {
       "label": "Subscribe to Studio",
       "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "studio",
-      "provider": "stripe"
+      "primary": false
     },
     {
       "label": "Subscribe to Studio yearly",
       "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "studio-annual",
-      "provider": "stripe"
+      "primary": false
     }
   ],
   "sections": [

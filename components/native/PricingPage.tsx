@@ -1,4 +1,5 @@
 import { Section, Plans, PlanCard, Faq, Closing } from "@/components/Layout";
+import { siteConfig } from "@/lib/site-config";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { md } from "@/lib/copy";
 import type { NativeRouteProps } from "./registry";
@@ -31,29 +32,8 @@ function DataTable({ table }: { table: PageTable }) {
   );
 }
 
-const CHECKOUT_ATTRS: Record<string, string> = {
-  creator: "creator",
-  "creator-annual": "creator-annual",
-  studio: "studio",
-  "studio-annual": "studio-annual",
-};
-
-function CheckoutLink({ product, label }: { product?: string; label: string }) {
-  const tier = product ? CHECKOUT_ATTRS[product] : undefined;
-  if (!tier) return <a className="ss-primary" href="/pricing/">{label}</a>;
-  return (
-    <a
-      className="ss-primary"
-      href={`/api/pay/checkout?plan=${tier}`}
-      data-shipsite-checkout
-      data-product={tier}
-      data-shipsite-cta
-      data-shipsite-moment="page"
-      data-shipsite-offer={tier === "creator" ? "creator-intro" : `${tier}`}
-    >
-      {label}
-    </a>
-  );
+function ComingSoon({ label }: { label: string }) {
+  return <span className="ss-soon">{label} — coming soon</span>;
 }
 
 export default function PricingPage({ route, content }: NativeRouteProps) {
@@ -69,10 +49,10 @@ export default function PricingPage({ route, content }: NativeRouteProps) {
   return (
     <div className="page page-pricing">
       <a className="ss-skip" href="#main">Skip to content</a>
-      <SiteHeader path={route.path} />
+      <SiteHeader config={siteConfig} currentPath={route.path} />
       <main id="main">
         <Section id="top" title={content.h1} lead={<p>{md(content.heroText)}</p>} className="ss-page-head">
-          {primary ? <CheckoutLink product={primary.product} label={primary.label} /> : null}
+          {primary ? <ComingSoon label={primary.label} /> : null}
         </Section>
 
         {plans ? (
@@ -83,10 +63,10 @@ export default function PricingPage({ route, content }: NativeRouteProps) {
             >
               {[
                 { billing: undefined, name: "Free", price: "$0", period: "forever", terms: "No account, no card.", features: ["Single images (JPG/PNG/WebP, up to 25 MB)", "Stripped in your browser, pixels untouched", "Before/after metadata report on every file"], action: null, featured: false },
-                { billing: "month", name: "Creator", price: "$1", period: "first month, then $7/mo", terms: "Intro price for new customers, then the regular price.", features: ["Batch-strip up to 50 images in one drop", "MP4/MOV video up to 10 min / 500 MB per file", "Images up to 100 MB", "Same in-browser privacy"], action: <CheckoutLink product="creator" label="Subscribe to Creator" />, featured: true },
-                { billing: "year", name: "Creator yearly", price: "$5.83", period: "per month, billed $70 yearly", terms: "Save 17% against monthly. A full year of everything in Creator.", features: ["Batch-strip up to 50 images in one drop", "MP4/MOV video up to 10 min / 500 MB per file", "Images up to 100 MB", "Same in-browser privacy"], action: <CheckoutLink product="creator-annual" label="Subscribe to Creator yearly" />, featured: false },
-                { billing: "month", name: "Studio", price: "$19", period: "per month", terms: "For daily, multi-platform output.", features: ["Up to 200 images per batch", "Video up to 30 min / 1 GB per file", "Images up to 300 MB"], action: <CheckoutLink product="studio" label="Subscribe to Studio" />, featured: false },
-                { billing: "year", name: "Studio yearly", price: "$15.83", period: "per month, billed $190 yearly", terms: "Save 17% against monthly. A full year of everything in Studio.", features: ["Up to 200 images per batch", "Video up to 30 min / 1 GB per file", "Images up to 300 MB"], action: <CheckoutLink product="studio-annual" label="Subscribe to Studio yearly" />, featured: false },
+                { billing: "month", name: "Creator", price: "$1", period: "first month, then $7/mo", terms: "Intro price for new customers, then the regular price.", features: ["Batch-strip up to 50 images in one drop", "MP4/MOV video up to 10 min / 500 MB per file", "Images up to 100 MB", "Same in-browser privacy"], action: <ComingSoon label="Subscribe to Creator" />, featured: true },
+                { billing: "year", name: "Creator yearly", price: "$5.83", period: "per month, billed $70 yearly", terms: "Save 17% against monthly. A full year of everything in Creator.", features: ["Batch-strip up to 50 images in one drop", "MP4/MOV video up to 10 min / 500 MB per file", "Images up to 100 MB", "Same in-browser privacy"], action: <ComingSoon label="Subscribe to Creator yearly" />, featured: false },
+                { billing: "month", name: "Studio", price: "$19", period: "per month", terms: "For daily, multi-platform output.", features: ["Up to 200 images per batch", "Video up to 30 min / 1 GB per file", "Images up to 300 MB"], action: <ComingSoon label="Subscribe to Studio" />, featured: false },
+                { billing: "year", name: "Studio yearly", price: "$15.83", period: "per month, billed $190 yearly", terms: "Save 17% against monthly. A full year of everything in Studio.", features: ["Up to 200 images per batch", "Video up to 30 min / 1 GB per file", "Images up to 300 MB"], action: <ComingSoon label="Subscribe to Studio yearly" />, featured: false },
               ].map((plan) => (
                 <PlanCard
                   key={plan.name}

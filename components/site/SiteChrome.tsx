@@ -1,20 +1,22 @@
+"use client";
+
+import { usePathname } from "next/navigation";
 import { Brand, Header, Footer } from "@/components/Layout";
 import { siteConfig } from "@/lib/site-config";
+import type { SiteConfig } from "@/lib/site-config";
 
-const BRAND = "AI Label Remover";
+type ChromeProps = { config?: SiteConfig; currentPath?: string };
 
-type ChromeProps = { path?: string };
-
-function NavLinks({ path }: { path?: string }) {
+function NavLinks({ config, currentPath }: { config: SiteConfig; currentPath?: string }) {
   return (
     <>
-      {siteConfig.nav.map((item) =>
-        item.href === "/" ? null : (
+      {/* config.nav is the visible header strip; the entry that only repeats the brand (href "/") is left out because the brand link is the way home. */}
+      {config.nav.filter((item) => item.href !== "/").map((item) => (
         <a
           key={item.href}
           href={item.href}
           aria-current={
-            path && (path === item.href || (item.href !== "/" && path.startsWith(item.href)))
+            currentPath && (currentPath === item.href || (item.href !== "/" && currentPath.startsWith(item.href)))
               ? "page"
               : undefined
           }
@@ -26,22 +28,30 @@ function NavLinks({ path }: { path?: string }) {
   );
 }
 
-export function SiteHeader({ path }: ChromeProps) {
+export function SiteHeader({ config = siteConfig, currentPath }: ChromeProps = {}) {
+  const pathname = usePathname();
+  const active = currentPath ?? pathname;
   return (
     <Header
-      brand={<Brand name={BRAND} logo="/brand/logo.svg" />}
-      links={<NavLinks path={path} />}
+      brand={
+        config.brandLogo ? (
+          <Brand name={config.brandName} logo={<img className="brand-logo" src={config.brandLogo} alt="" />} />
+        ) : (
+          <Brand name={config.brandName} />
+        )
+      }
+      links={<NavLinks config={config} currentPath={active} />}
       menuLabel="Menu"
     />
   );
 }
 
-export function SiteFooter() {
+export function SiteFooter({ config = siteConfig }: { config?: SiteConfig } = {}) {
   return (
     <Footer
-      smallprint={<p>{siteConfig.footerNote}</p>}
+      smallprint={<p>{config.footerNote}</p>}
     >
-      {(siteConfig.footerGroups ?? []).map((group) => (
+      {(config.footerGroups ?? []).map((group) => (
         <div key={group.title}>
           <h3>{group.title}</h3>
           <ul>
