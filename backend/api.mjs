@@ -25,6 +25,7 @@ export async function handleContact(request, env) {
   const body = await readBody(request);
   const email = String(body.email ?? "").trim();
   const message = String(body.message ?? "").trim();
+  const name = String(body.name ?? "").trim().slice(0, 120);
   if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return json({ ok: false, error: "Please enter a valid email address so we can reply." }, 400);
   }
@@ -34,12 +35,17 @@ export async function handleContact(request, env) {
   if (message.length > 5000) {
     return json({ ok: false, error: "Your message is too long (5000 characters max)." }, 400);
   }
+  const id = "msg_" + crypto.randomUUID().replaceAll("-", "").slice(0, 16);
   await env.DB.prepare(
-    "INSERT INTO shipsite_contact_messages (email, message, path, user_agent) VALUES (?, ?, ?, ?)"
+    "INSERT INTO shipsite_contact_messages (id, path, payload) VALUES (?, ?, ?)"
   )
-    .bind(email, message, String(body.path ?? "").slice(0, 200), String(request.headers.get("user-agent") ?? "").slice(0, 300))
+    .bind(
+      id,
+      String(body.path ?? "").slice(0, 200),
+      JSON.stringify({ name, email, message })
+    )
     .run();
-  return json({ ok: true, message: "Thanks — your message is stored and we will reply by email." });
+  return json({ ok: true, id, message: "Thanks — your message is stored and we will reply by email." });
 }
 
 // ----------------------------------------------------------------- events ---

@@ -19,15 +19,12 @@ function DataTable({ table }: { table: PageTable }) {
         <tbody>
           {table.rows.map((row, index) => (
             <tr key={index}>
-              <th scope="row">{row.cells[0]}</th>
+              <td>{row.cells[0]}</td>
               {row.cells.slice(1).map((cell, index) => <td key={index}>{cell}</td>)}
             </tr>
           ))}
         </tbody>
       </table>
-      {table.lastCheckedAt ? (
-        <p className="ss-smallprint">Limits verified <time dateTime={table.lastCheckedAt}>{table.lastCheckedAt}</time>.</p>
-      ) : null}
     </div>
   );
 }
@@ -51,9 +48,7 @@ export default function PricingPage({ route, content }: NativeRouteProps) {
       <a className="ss-skip" href="#main">Skip to content</a>
       <SiteHeader config={siteConfig} currentPath={route.path} />
       <main id="main">
-        <Section id="top" title={content.h1} lead={<p>{md(content.heroText)}</p>} className="ss-page-head">
-          {primary ? <ComingSoon label={primary.label} /> : null}
-        </Section>
+        <Section id="top" title={content.h1} lead={<p>{md(content.heroText)}</p>} className="ss-page-head" />
 
         {plans ? (
           <Section id={plans.id} title={plans.title}>
@@ -64,9 +59,9 @@ export default function PricingPage({ route, content }: NativeRouteProps) {
               {[
                 { billing: undefined, name: "Free", price: "$0", period: "forever", terms: "No account, no card.", features: ["Single images (JPG/PNG/WebP, up to 25 MB)", "Stripped in your browser, pixels untouched", "Before/after metadata report on every file"], action: null, featured: false },
                 { billing: "month", name: "Creator", price: "$1", period: "first month, then $7/mo", terms: "Intro price for new customers, then the regular price.", features: ["Batch-strip up to 50 images in one drop", "MP4/MOV video up to 10 min / 500 MB per file", "Images up to 100 MB", "Same in-browser privacy"], action: <ComingSoon label="Subscribe to Creator" />, featured: true },
-                { billing: "year", name: "Creator yearly", price: "$5.83", period: "per month, billed $70 yearly", terms: "Save 17% against monthly. A full year of everything in Creator.", features: ["Batch-strip up to 50 images in one drop", "MP4/MOV video up to 10 min / 500 MB per file", "Images up to 100 MB", "Same in-browser privacy"], action: <ComingSoon label="Subscribe to Creator yearly" />, featured: false },
+                { billing: "year", name: "Creator yearly", price: "$5.83", period: "per month, billed $70 yearly", terms: "Save 17% against monthly. A full year of everything in Creator.", features: ["Everything in Creator, for a full year — same limits, one payment."], action: <ComingSoon label="Subscribe to Creator yearly" />, featured: false },
                 { billing: "month", name: "Studio", price: "$19", period: "per month", terms: "For daily, multi-platform output.", features: ["Up to 200 images per batch", "Video up to 30 min / 1 GB per file", "Images up to 300 MB"], action: <ComingSoon label="Subscribe to Studio" />, featured: false },
-                { billing: "year", name: "Studio yearly", price: "$15.83", period: "per month, billed $190 yearly", terms: "Save 17% against monthly. A full year of everything in Studio.", features: ["Up to 200 images per batch", "Video up to 30 min / 1 GB per file", "Images up to 300 MB"], action: <ComingSoon label="Subscribe to Studio yearly" />, featured: false },
+                { billing: "year", name: "Studio yearly", price: "$15.83", period: "per month, billed $190 yearly", terms: "Save 17% against monthly. A full year of everything in Studio.", features: ["Everything in Studio, for a full year — same limits, one payment."], action: <ComingSoon label="Subscribe to Studio yearly" />, featured: false },
               ].map((plan) => (
                 <PlanCard
                   key={plan.name}
