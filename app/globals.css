@@ -1,45 +1,211 @@
 @import "tailwindcss";
 @import "./frame-theme.css";
 
-/* This site's stylesheet. It is the site's own file: its engineer writes the
-   look here (the :root colour, font, radius and motion values, the base
-   styles, anything else). The geometry is the platform's: app/frame.css
-   (imported first, by app/layout.tsx and components/Layout.tsx) sets the
-   page's lines, the spacing and type scale and the control sizes, and the
-   line above adds its names beside Tailwind's own (p-group, gap-related,
-   text-2, max-w-content; app/frame-theme.css lists them). The block below names Tailwind colour and
-   radius utilities after the site's CSS variables (bg-accent → var(--accent),
-   rounded-control → var(--radius-control), …); a variable the site does not
-   define paints nothing. Rename, extend or delete it as the design needs. */
-@theme inline {
-  --color-background: var(--background);
-  --color-surface: var(--surface);
-  --color-surface-alt: var(--surface-alt);
-  --color-foreground: var(--text);
-  --color-muted: var(--text-muted);
-  --color-line: var(--line);
-  --color-accent: var(--accent);
-  --color-accent-ink: var(--accent-ink);
-  --color-on-accent: var(--on-accent);
-  --color-accent-soft: var(--accent-soft);
-  --color-accent-line: var(--accent-line);
-  --color-secondary: var(--secondary);
-  --color-secondary-ink: var(--secondary-ink);
-  --color-secondary-soft: var(--secondary-soft);
-  --color-secondary-line: var(--secondary-line);
-  --color-ok: var(--ok);
-  --color-warn: var(--warn);
-  --color-bad: var(--bad);
-  --color-ok-ink: var(--ok-ink);
-  --color-warn-ink: var(--warn-ink);
-  --color-bad-ink: var(--bad-ink);
-  --color-ok-soft: var(--ok-soft);
-  --color-warn-soft: var(--warn-soft);
-  --color-bad-soft: var(--bad-soft);
-  --color-ok-line: var(--ok-line);
-  --color-warn-line: var(--warn-line);
-  --color-bad-line: var(--bad-line);
+/* AI Label Remover — the site's own look.
+   Palette: dark graphite bench, one yellow evidence accent. The world is a
+   forensic metadata bench: dark neutral surfaces, tabular rows, and a single
+   yellow strike that marks what was removed. Font: Hanken Grotesk, loaded by
+   the head's font link (lib/site-config.json fontLink). */
 
-  --radius-panel: var(--radius);
-  --radius-control: var(--radius-control);
+:root {
+  /* ground */
+  --background: #16181b;
+  --surface: #202429;
+  --surface-alt: #1b1e22;
+  /* text */
+  --text: #eceef1;
+  --text-muted: #b9bfc7;
+  /* lines */
+  --line: #3a4048;
+  /* the one accent: yellow evidence */
+  --accent: #f2c14e;
+  --on-accent: #16181b;
+  --accent-ink: color-mix(in srgb, var(--text) 88%, var(--background));
+  --accent-soft: rgba(242, 193, 78, 0.14);
+  --accent-line: rgba(242, 193, 78, 0.45);
+  /* secondary (quiet chrome) */
+  --secondary: #eceef1;
+  --secondary-ink: color-mix(in srgb, var(--text) 88%, var(--background));
+  --secondary-soft: #2a2f35;
+  --secondary-line: #4a515a;
+  /* status */
+  --ok: #6fd08c;        --ok-ink: #10241a;   --ok-soft: rgba(111,208,140,.16);  --ok-line: rgba(111,208,140,.45);
+  --warn: #e8b04b;      --warn-ink: #241a08; --warn-soft: rgba(232,176,75,.16); --warn-line: rgba(232,176,75,.45);
+  --bad: #e07a6a;       --bad-ink: #2a1210;  --bad-soft: rgba(224,122,106,.16); --bad-line: rgba(224,122,106,.45);
+  /* shape */
+  --radius: 6px;
+  --radius-control: 6px;
+}
+
+html { color-scheme: dark; }
+
+body {
+  background: var(--background);
+  color: var(--text);
+  font-family: "Hanken Grotesk", "Segoe UI", system-ui, sans-serif;
+  line-height: 1.55;
+}
+
+::selection { background: var(--accent); color: var(--on-accent); }
+
+h1, h2, h3, h4 { text-wrap: balance; letter-spacing: -0.01em; }
+p { text-wrap: pretty; }
+
+a { color: var(--text); text-decoration-color: var(--accent-line); text-underline-offset: 3px; }
+a:hover { color: var(--accent); }
+
+/* ---- controls: one family, flat fills, visible edges ---- */
+
+.ss-primary,
+button.ss-primary,
+a.ss-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.6rem 1.4rem;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-control);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: filter 120ms ease, transform 60ms ease;
+}
+.ss-primary:hover { filter: brightness(1.06); }
+.ss-primary:active { filter: brightness(0.92); transform: translateY(1px); }
+.ss-primary:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+.ss-primary[aria-disabled="true"], .ss-primary:disabled {
+  background: var(--secondary-soft);
+  border-color: var(--line);
+  color: var(--text-muted);
+  cursor: not-allowed;
+  filter: none;
+  transform: none;
+}
+
+.ss-secondary,
+a.ss-secondary,
+button.ss-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--secondary-line);
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--text);
+  font-weight: 500;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background 120ms ease, border-color 120ms ease;
+}
+.ss-secondary:hover { background: var(--secondary-soft); border-color: var(--text-muted); }
+.ss-secondary:active { background: var(--line); }
+.ss-secondary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ss-secondary:disabled { color: var(--text-muted); border-color: var(--line); cursor: not-allowed; }
+
+a.ss-link { color: var(--text); text-decoration: underline; text-decoration-color: var(--accent-line); }
+a.ss-link:hover { color: var(--accent); }
+
+/* inputs, selects, textareas */
+input[type="text"], input[type="email"], input[type="search"], input[type="number"], textarea, select {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.55rem 0.8rem;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  font: inherit;
+}
+input:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+}
+select {
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--text-muted) 50%), linear-gradient(135deg, var(--text-muted) 50%, transparent 50%);
+  background-position: calc(100% - 18px) calc(50% + 1px), calc(100% - 13px) calc(50% + 1px);
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+  padding-right: 2.2rem;
+}
+input[type="range"] { accent-color: var(--accent); width: 100%; }
+input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width: 18px; height: 18px; }
+
+/* drop zone */
+.ss-drop {
+  border: 1.5px dashed var(--secondary-line);
+  border-radius: var(--radius);
+  background: var(--surface-alt);
+  transition: border-color 120ms ease, background 120ms ease;
+}
+.ss-drop:hover, .ss-drop[data-over] { border-color: var(--accent); background: var(--accent-soft); }
+
+/* ---- the signature move: the yellow redaction bar ---- */
+.redaction, .is-struck {
+  position: relative;
+}
+.redaction::after, .is-struck::after {
+  content: "";
+  position: absolute;
+  left: -0.15em;
+  right: -0.15em;
+  top: 50%;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(var(--redaction-x, 1));
+  transform-origin: left center;
+  pointer-events: none;
+}
+.is-struck { --redaction-x: 1; color: var(--text-muted); }
+
+/* tables scroll instead of squeezing at phone width */
+.ss-scroll { overflow-x: auto; }
+.ss-scroll table { min-width: max(100%, 34rem); }
+
+/* contact form: each field keeps its own room */
+.ss-form .ss-field { margin-block-end: 1.1rem; }
+
+/* links inside reading text stay distinguishable without colour */
+main p a, main li a, .ss-hero-intro a, .ss-lead a { text-decoration: underline; text-decoration-color: var(--accent-line); }
+
+/* the FAQ separates by space, not hairlines */
+.ss-faq, .ss-faq-item { border: none; }
+
+/* metadata report rows on the bench */
+.alr-report { font-variant-numeric: tabular-nums; }
+.alr-report table { width: 100%; border-collapse: collapse; }
+.alr-report th, .alr-report td {
+  text-align: left;
+  padding: 0.45rem 0.75rem;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.9rem;
+}
+.alr-report th { color: var(--text-muted); font-weight: 600; font-size: 0.8rem; }
+.alr-tag {
+  display: inline-block;
+  padding: 0.1rem 0.45rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+.alr-tag[data-found] { border-color: var(--accent-line); color: var(--accent); }
+
+/* generic page card used across sections */
+.alr-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.1rem 1.25rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
 }

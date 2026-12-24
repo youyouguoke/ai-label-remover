@@ -58,6 +58,11 @@
       "id": "no-tracking",
       "title": "No tracking or sale of data",
       "body": "We do not sell data, run advertising networks on this site, or build profiles of visitors. See our [Terms of Use](/terms/) for the rules that govern using the site."
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
     }
   ],
   "faq": [

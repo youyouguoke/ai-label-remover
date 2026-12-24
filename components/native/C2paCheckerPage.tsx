@@ -1,0 +1,94 @@
+import { HeroTool, Section, Points, Closing, Faq } from "@/components/Layout";
+import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
+import { md } from "@/lib/copy";
+import type { NativeRouteProps } from "./registry";
+import { MetadataTool } from "./MetadataTool";
+import { uiStringsFor } from "@/lib/ui-strings";
+import type { PageTable } from "@/lib/content";
+
+function DataTable({ table }: { table: PageTable }) {
+  return (
+    <div className="ss-scroll">
+      <table className="ss-table">
+        {table.caption ? <caption>{table.caption}</caption> : null}
+        <thead>
+          <tr>
+            {table.columns.map((column) => <th key={column} scope="col">{column}</th>)}
+          </tr>
+        </thead>
+        <tbody>
+          {table.rows.map((row, index) => (
+            <tr key={index}>
+              {row.cells.map((cell, index) => <td key={index}>{cell}</td>)}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      {table.lastCheckedAt ? (
+        <p className="ss-smallprint">Verified <time dateTime={table.lastCheckedAt}>{table.lastCheckedAt}</time>.</p>
+      ) : null}
+    </div>
+  );
+}
+
+export default function C2paCheckerPage({ route, content }: NativeRouteProps) {
+  const strings = uiStringsFor("en");
+  const faq = (content.faq ?? []).map((item) => ({
+    key: item.question,
+    question: item.question,
+    answer: md(item.answer),
+  }));
+  const readResults = content.sections.find((s) => s.id === "how-to-read-results");
+
+  return (
+    <div className="page page-checker">
+      <a className="ss-skip" href="#main">Skip to content</a>
+      <SiteHeader path={route.path} />
+      <main id="main">
+        <HeroTool
+          id="tool"
+          title={content.h1}
+          intro={<p>{md(content.heroText)}</p>}
+        >
+          <MetadataTool mode="inspect" id="c2pa-tool" strings={strings} sampleHref="/samples/labeled-photo.jpg" />
+        </HeroTool>
+
+        {(content.sections ?? []).map((section) => {
+          if (section.table) {
+            return (
+              <Section key={section.id} id={section.id} title={section.title}>
+                <DataTable table={section.table} />
+              </Section>
+            );
+          }
+          if (section.id === readResults?.id && section.items) {
+            return (
+              <Section key={section.id} id={readResults.id} title={section.title} lead={<p>{md(section.body)}</p>}>
+                <Points items={section.items.map((item) => ({ key: item.title, title: item.title, text: item.body }))} />
+              </Section>
+            );
+          }
+          return (
+            <Section key={section.id} id={section.id} title={section.title}>
+              <p>{md(section.body)}</p>
+            </Section>
+          );
+        })}
+
+        {faq.length ? (
+          <Section id="faq" title="Questions this page answers">
+            <Faq items={faq} />
+          </Section>
+        ) : null}
+
+        <Closing
+          id="check"
+          title="Check a file now"
+          line={<p>Drop any JPG, PNG or WebP above and read the report in your browser — nothing uploads.</p>}
+          action={<a className="ss-primary" href="#tool">Check a file now</a>}
+        />
+      </main>
+      <SiteFooter />
+    </div>
+  );
+}

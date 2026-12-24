@@ -1,0 +1,261 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import { capabilityRunners } from "@/lib/capabilities";
+import type { CapabilityResult } from "@/lib/capability-runtime";
+import { Dropzone, PrimaryAction, ToolFrame } from "@/components/Layout";
+import type { UiStrings } from "@/lib/ui-strings";
+import { MetadataReport } from "./MetadataReport";
+
+type Status = "idle" | "working" | "success" | "error";
+
+type Props = {
+  mode: "strip" | "inspect";
+  id: string;
+  strings: UiStrings;
+  sampleHref?: string;
+};
+
+const ACCEPT = "image/jpeg,image/png,image/webp";
+
+export function MetadataTool({ mode, id, strings, sampleHref }: Props) {
+  const [file, setFile] = useState<File | null>(null);
+  const [status, setStatus] = useState<Status>("idle");
+  const [result, setResult] = useState<CapabilityResult | null>(null);
+  const [error, setError] = useState<string>("");
+  const [zoom, setZoom] = useState(1);
+  const [offset, setOffset] = useState({ x: 0, y: 0 });
+  const [dragOver, setDragOver] = useState(false);
+  const previewUrl = useRef<string | null>(null);
+  const drag = useRef<{ x: number; y: number } | null>(null);
+
+  const revoke = useCallback(() => {
+    if (previewUrl.current) {
+      URL.revokeObjectURL(previewUrl.current);
+      previewUrl.current = null;
+    }
+  }, []);
+
+  useEffect(() => revoke, [revoke]);
+
+  const selectFile = useCallback(
+    (next: File) => {
+      revoke();
+      setFile(next);
+      setStatus("idle");
+      setResult(null);
+      setError("");
+      setZoom(1);
+      setOffset({ x: 0, y: 0 });
+      if (next.type.startsWith("image/")) {
+        previewUrl.current = URL.createObjectURL(next);
+        setPreviewTick((t) => t + 1);
+      }
+    },
+    [revoke],
+  );
+  const [, setPreviewTick] = useState(0);
+
+  const run = useCallback(async () => {
+    if (!file || status === "working") return;
+    setStatus("working");
+    setError("");
+    try {
+      const runner = capabilityRunners[mode === "strip" ? "strip-labels" : "c2pa-scan"];
+      const res = await runner(
+        { file },
+        { params: { mode: mode === "inspect" ? "inspect" : "strip" } },
+      );
+      if (res.status === "success") {
+        setResult(res);
+        setStatus("success");
+        if (typeof document !== "undefined") {
+          document.getElementById(`${id}-result`)?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      } else {
+        setError(res.message || strings.errorTitle);
+        setStatus("error");
+      }
+    } catch {
+      setError(strings.errorTitle);
+      setStatus("error");
+    }
+  }, [file, id, mode, status, strings.errorTitle]);
+
+  const reset = useCallback(() => {
+    revoke();
+    setFile(null);
+    setResult(null);
+    setStatus("idle");
+    setError("");
+    setZoom(1);
+    setOffset({ x: 0, y: 0 });
+  }, [revoke]);
+
+  const loadSample = useCallback(async () => {
+    if (!sampleHref) return;
+    try {
+      const res = await fetch(sampleHref);
+      const blob = await res.blob();
+      selectFile(new File([blob], "labeled-photo.jpg", { type: "image/jpeg" }));
+    } catch {
+      setError(strings.errorTitle);
+    }
+  }, [sampleHref, selectFile, strings.errorTitle]);
+
+  const ready = Boolean(file) && status !== "working";
+  const labeled =
+    result != null &&
+    /c2pa/i.test(JSON.stringify(result.table ?? "") + (result.message ?? "") + (result.detail ?? ""));
+
+  return (
+    <ToolFrame
+      id={id}
+      label={mode === "strip" ? strings.stripTitle : strings.scanTitle}
+      state={status === "idle" ? "idle" : status === "working" ? "working" : status === "error" ? "error" : "success"}
+      input={
+        <div
+          className={`tool-input${dragOver ? " is-over" : ""}`}
+          onDragOver={(e) => {
+            e.preventDefault();
+            setDragOver(true);
+          }}
+          onDragLeave={() => setDragOver(false)}
+          onDrop={(e) => {
+            e.preventDefault();
+            setDragOver(false);
+            const dropped = e.dataTransfer.files?.[0];
+            if (dropped) selectFile(dropped);
+          }}
+        >
+          <Dropzone over={dragOver}>
+            <p className="tool-drop-hint">{file ? file.name : strings.dropHint}</p>
+            <label className="ss-file ss-secondary">
+              {strings.chooseFile}
+              <input
+                type="file"
+                accept={ACCEPT}
+                className="ss-file-input"
+                onChange={(e) => {
+                  const chosen = e.target.files?.[0];
+                  if (chosen) selectFile(chosen);
+                }}
+              />
+            </label>
+          </Dropzone>
+          {file && previewUrl.current ? (
+            <figure className="tool-preview" aria-label={file.name}>
+              <div
+                className="preview-viewport"
+                onPointerDown={(e) => {
+                  drag.current = { x: e.clientX - offset.x, y: e.clientY - offset.y };
+                  (e.target as HTMLElement).setPointerCapture(e.pointerId);
+                }}
+                onPointerMove={(e) => {
+                  if (!drag.current) return;
+                  setOffset({ x: e.clientX - drag.current.x, y: e.clientY - drag.current.y });
+                }}
+                onPointerUp={() => {
+                  drag.current = null;
+                }}
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  key={previewUrl.current}
+                  src={previewUrl.current}
+                  alt={file.name}
+                  style={{ transform: `translate(${offset.x}px, ${offset.y}px) scale(${zoom})` }}
+                />
+              </div>
+              <div className="preview-zoom">
+                <label htmlFor={`${id}-zoom`}>{strings.zoomLabel}</label>
+                <input
+                  id={`${id}-zoom`}
+                  type="range"
+                  min={1}
+                  max={3}
+                  step={0.1}
+                  value={zoom}
+                  onChange={(e) => setZoom(Number(e.target.value))}
+                />
+                <output htmlFor={`${id}-zoom`}>{zoom.toFixed(1)}×</output>
+              </div>
+            </figure>
+          ) : null}
+          {status === "working" ? (
+            <div className="tool-working" aria-busy="true" aria-live="polite">
+              <div
+                className="tool-progress"
+                role="progressbar"
+                aria-label={mode === "strip" ? strings.working : strings.scanWorking}
+              >
+                <div className="tool-progress-fill" />
+              </div>
+              <p>{mode === "strip" ? strings.working : strings.scanWorking}</p>
+            </div>
+          ) : null}
+          {status === "error" ? (
+            <p className="ss-error" role="alert">{error}</p>
+          ) : null}
+          <PrimaryAction
+            onClick={run}
+            aria-disabled={!ready}
+            hint={strings.notReadyHint}
+            aria-busy={status === "working"}
+          >
+            {status === "working"
+              ? mode === "strip" ? strings.working : strings.scanWorking
+              : mode === "strip" ? strings.remove : strings.scan}
+          </PrimaryAction>
+          {sampleHref ? (
+            <p className="tool-sample-row">
+              <button type="button" className="ss-secondary tool-sample" data-shipsite-sample onClick={loadSample}>
+                {strings.trySample}
+              </button>
+              <small>{strings.sampleNote}</small>
+            </p>
+          ) : null}
+        </div>
+      }
+      result={
+        status === "success" && result ? (
+          <div id={`${id}-result`} className="tool-result" data-tool-output="" data-shipsite-result="">
+            {mode === "strip" ? (
+              <>
+                <h3 className="tool-verdict">{strings.resultTitle}</h3>
+                {result.file ? (
+                  <a className="ss-primary ss-download" href={result.file.url} download={result.file.name}>
+                    {strings.download}
+                  </a>
+                ) : null}
+                <p className="tool-note">
+                  {`${(result.table?.rows ?? []).length} ${strings.removedSuffix}`}{" "}
+                  — {strings.keptNote}
+                </p>
+                <p className="tool-next">
+                  <a href="/c2pa-checker/">{strings.checkerLink}</a>
+                </p>
+              </>
+            ) : (
+              <>
+                <h3 className="tool-verdict" data-verdict={labeled ? "labeled" : "clean"}>
+                  {labeled ? strings.verdictLabeled : strings.verdictClean}
+                </h3>
+                <p className="tool-note">{labeled ? strings.verdictLabeledDetail : strings.verdictCleanDetail}</p>
+                {labeled ? (
+                  <p className="tool-next">
+                    <a href="/">{strings.goToRemover}</a>
+                  </p>
+                ) : null}
+              </>
+            )}
+            {result.table ? <MetadataReport table={result.table} /> : null}
+            <p className="tool-reset-row">
+              <button type="button" className="ss-secondary" onClick={reset}>{strings.reset}</button>
+            </p>
+          </div>
+        ) : null
+      }
+    />
+  );
+}

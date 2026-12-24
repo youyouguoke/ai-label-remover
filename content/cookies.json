@@ -1,49 +1,25 @@
 {
-  "title": "Cookies – AI Label Remover",
-  "description": "AI Label Remover uses no advertising or tracking cookies. What the site stores on your device, and how to control it.",
-  "h1": "Cookies",
-  "heroText": "",
-  "ctas": [
-    {
-      "label": "Back to the tool",
-      "href": "/",
-      "primary": true
-    }
-  ],
+  "title": "Cookie Policy — AI Label Remover",
+  "description": "Cookie Policy for AI Label Remover: data practices, commitments, and how to reach the operator.",
+  "h1": "Cookie Policy",
+  "heroText": "This page states the cookie policy for AI Label Remover. Practices change only after this page is updated.",
+  "ctas": [],
   "sections": [
     {
-      "id": "what-we-store",
-      "title": "What this site stores on your device",
-      "body": "The tool works without setting any cookie. If a small preference needs to persist between visits, it is stored locally in your browser and never sent to a server for profiling."
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "no-ads-no-trackers",
-      "title": "No ads, no trackers",
-      "body": "This site carries no advertising networks and no third-party analytics cookies, so there is no consent banner because there is nothing to consent to."
-    },
-    {
-      "id": "contact-form",
-      "title": "The contact form",
-      "body": "Submitting the form on the contact page sends your message to us directly. It does not place cookies and is not shared with advertising platforms."
-    }
-  ],
-  "faq": [
-    {
-      "question": "Can I block cookies on this site?",
-      "answer": "Yes, and nothing breaks. The tool needs no cookies to run, so blocking them changes nothing about how it works."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Cookies",
-    "author": {
-      "@type": "Organization",
-      "name": "AI Label Remover"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "AI Label Remover"
-    }
+    "@type": "WebPage",
+    "name": "Cookie Policy",
+    "dateModified": "2026-12-24"
   }
 }

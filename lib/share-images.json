@@ -1,1 +1,8 @@
-{}
+{
+  "/brand/logo.svg": {
+    "src": "/images/derived/share/brand/logo.bbb32cef.1200x630.png",
+    "width": 1200,
+    "height": 630,
+    "sha": "bbb32cef0459f8e1397117733d499744563c352076154cd8cb7a910ef8e3fe0d"
+  }
+}

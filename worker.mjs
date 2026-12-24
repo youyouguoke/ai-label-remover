@@ -196,12 +196,18 @@ async function retainedStyle(request, response, env, ctx) {
   return response;
 }
 
+import { handleContact, handleEvents, payRoute } from "./backend/api.mjs";
+
 export default {
   async fetch(request, env, ctx) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
+    const apiPath = new URL(request.url).pathname;
+    if (apiPath === "/api/contact") return handleContact(request, env);
+    if (apiPath === "/api/_site/events") return handleEvents(request, env);
+    if (apiPath.startsWith("/api/pay/")) return payRoute(request, env, apiPath.slice("/api/pay/".length), new URL(request.url).searchParams);
     const response = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
