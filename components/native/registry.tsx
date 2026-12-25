@@ -11,6 +11,7 @@ import { LegalPage } from "./LegalPage";
 import PricingPage from "./PricingPage";
 import RemoveAiMetadataPage from "./RemoveAiMetadataPage";
 import GuidePage from "./GuidePage";
+import RemoveMadeWithAiLabelInstagramPage from "./RemoveMadeWithAiLabelInstagramPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -26,7 +27,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
   "/c2pa-checker/": C2paCheckerPage,
   "/remove-ai-metadata/": RemoveAiMetadataPage,
-  "/remove-made-with-ai-label-instagram/": GuidePage,
+  "/remove-made-with-ai-label-instagram/": RemoveMadeWithAiLabelInstagramPage,
   "/instagram-ai-label/": GuidePage,
   "/contact/": ContactPage,
   "/cookies/": LegalPage,

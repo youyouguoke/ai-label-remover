@@ -255,7 +255,7 @@
       "contentKey": "remove-made-with-ai-label-instagram",
       "role": "tool_adjacent",
       "title": "Remove the Made with AI Label on Instagram – What Actually Works",
-      "description": "Why Instagram attaches the made-with-AI label, which part of it you control, and how to strip the metadata signal your file carries — in your browser, no upload.",
+      "description": "Strip the made-with-AI metadata signal from the file you are about to post — right on this page, in your browser — and see which parts of Instagram's label you can and cannot control.",
       "index": true,
       "navLabel": "Made with AI label",
       "lastModified": "2026-12-25",
@@ -1044,6 +1044,15 @@
       "google_sign_in",
       "payment_platform"
     ]
+  },
+  "analyticsTags": {
+    "ga4": "G-048EX7JF9X",
+    "clarity": "zycezboecx",
+    "gtm": "GTM-NBFZJ7CR",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "ai-label-remover.org"
+    }
   },
   "googleSiteVerification": "dsvNRy-q5z4BSSHNVsjI4G8WHzU6HXlNrN_i_VO1qOw"
 }

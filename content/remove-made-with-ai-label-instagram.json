@@ -1,12 +1,12 @@
 {
   "title": "Remove the Made with AI Label on Instagram – What Actually Works",
-  "description": "Why Instagram attaches the made-with-AI label, which part of it you control, and how to strip the metadata signal your file carries — in your browser, no upload.",
+  "description": "Strip the made-with-AI metadata signal from the file you are about to post — right on this page, in your browser — and see which parts of Instagram's label you can and cannot control.",
   "h1": "Remove the \"Made with AI\" Label on Instagram: What You Control",
-  "heroText": "Instagram attaches an AI info label to a post from signals it reads on its side — and one of those signals lives in your file. This page separates what you can change from what you cannot, and strips the file-side signal right in your browser: no upload, no account.",
+  "heroText": "Instagram attaches an AI info label to a post from signals it reads on its side — and one of those signals lives in your file. This page separates what you can change from what you cannot, and strips the file-side signal on the spot, right here before you post: no upload, no account.",
   "ctas": [
     {
-      "label": "Strip the metadata now",
-      "href": "/remove-ai-metadata/#tool",
+      "label": "Strip the label here, then post",
+      "href": "#strip-here",
       "primary": true
     },
     {
@@ -15,6 +15,25 @@
     }
   ],
   "sections": [
+    {
+      "id": "order-of-steps",
+      "title": "The order of steps: strip, then post",
+      "body": "Do the strip on this page before you open Instagram, and post the cleaned copy directly:",
+      "items": [
+        {
+          "title": "1. Strip the file here first",
+          "body": "Drop the photo above, download the cleaned copy. The content-credential and AI metadata blocks are cut from the byte stream; the pixels are untouched."
+        },
+        {
+          "title": "2. Do not tick Instagram's AI disclosure toggle",
+          "body": "Instagram also asks you to self-declare AI content when you post. That choice lives on Instagram's side and is yours to make — the cleaned file alone does not answer it for you."
+        },
+        {
+          "title": "3. Post the cleaned copy, not a screenshot of an AI image",
+          "body": "A screenshot re-enters the pipeline with its own signals. Post the cleaned original file straight from your device."
+        }
+      ]
+    },
     {
       "id": "how-the-label-attaches",
       "title": "How the label gets onto a post",
