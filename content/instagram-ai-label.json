@@ -1,8 +1,8 @@
 {
   "title": "Instagram AI Label Policy – When Meta Labels a Post \"AI Info\"",
-  "description": "How Instagram's AI info label works: the signals Meta reads, the role of C2PA content credentials, self-disclosure and platform detection — and what you can check on your own file.",
+  "description": "Meta's AI label policy explained: the rules behind the \"AI info\" label, when it appears on a post, and how creators can handle it — appeal a wrong label, disclose AI use, and check the metadata in their own file.",
   "h1": "Instagram's AI Label Policy: When a Post Gets Labelled",
-  "heroText": "Since 2024 Meta has labelled posts it judges to be AI-generated with an \"AI info\" tag. This guide explains the signals behind that decision — including the C2PA content credentials your file may carry — and links to the tools that show what your own file says.",
+  "heroText": "Since 2024 Meta has labelled posts it judges to be AI-generated with an \"AI info\" tag. This guide explains what Meta's rules actually say, when the label appears, how creators can respond to it within the platform's rules — and links to the tools that show what your own file says.",
   "ctas": [
     {
       "label": "Check a file for AI metadata",
@@ -18,7 +18,17 @@
     {
       "id": "what-the-label-is",
       "title": "What the label is",
-      "body": "The label is a platform-side tag — an \"AI info\" marker Meta displays on or around a post it has decided to flag. It began as \"Made with AI\" and was renamed in 2024 after the first rollout mislabelled edited photos. The wording changed; the mechanism did not: Meta reads signals, decides, and draws the tag on its side. The label is not stored in your image and cannot be edited out of it — it exists only on the platform."
+      "body": "The label is a platform-side tag — an \"AI info\" marker Meta displays on or around a post it has decided to flag. It began as \"Made with AI\" in April 2024 and was renamed in July 2024 after the first rollout mislabelled photos that had merely been edited. The wording changed; the mechanism did not: Meta reads signals, decides, and draws the tag on its side. The label is not stored in your image and cannot be edited out of it — it exists only on the platform."
+    },
+    {
+      "id": "the-policy",
+      "title": "What Meta's rules say",
+      "body": "The labelling rule lives in Meta's Community Standards under manipulated media. Its core commitments, in the words the rules use: Meta applies the \"AI info\" label when content shows AI-generated or AI-altered imagery of realistic-looking people, places or events — most tightly for photorealistic video and audio of real events. Content that carries an industry-standard AI signal in its metadata is labelled on that basis alone. Content judged deceptive or harmful falls under other Community Standards policies and can be removed outright; the label is the measure for realistic AI content that breaks no other rule. Text-only posts and obviously fantastical or cartoon-style content sit outside the labelling rule."
+    },
+    {
+      "id": "when-label-appears",
+      "title": "When the label appears",
+      "body": "Any of the three signals below is enough for the label to be applied, and it can appear at any point after upload — often within moments of the file being scanned, sometimes later after a review or a user report. On photos Meta may keep the label out of the main view and record it in the post's info instead; on photorealistic video and audio of real events the label is shown prominently, with a context notice for material Meta rates high-risk, such as AI content about ongoing news or public-health topics. The label travels with the post wherever it is shared on Meta's apps; it is not something the post's owner turns on or off."
     },
     {
       "id": "signals",
@@ -27,17 +37,22 @@
       "items": [
         {
           "title": "Content credentials in the file",
-          "body": "C2PA metadata written by AI generators, plus AI-related XMP tags. Industry generators and cameras increasingly embed these, and platforms read them at upload. This is the signal inside your file — the one you can inspect and remove."
+          "body": "C2PA metadata written by AI generators, plus AI-related XMP tags. Industry generators and cameras increasingly embed these, and platforms read them at upload. This is the signal inside your file — the one you can inspect and remove. Note that after the July 2024 rename, Meta said a metadata signal alone would no longer force the visible label on every photo; it is weighed against the other signals."
         },
         {
           "title": "Disclosure in the upload flow",
-          "body": "Meta asks creators to disclose AI use for realistic content. A yes labels the post regardless of what the file carries."
+          "body": "Meta asks creators to disclose AI use for realistic content, most strictly for photorealistic AI-generated video and audio of real events. A yes labels the post regardless of what the file carries — and undisclosed AI content that turns out to be deceptive can be removed under other policies, so honest disclosure is the rule-safe path."
         },
         {
           "title": "Meta's own detection",
           "body": "Classifiers that assess the content on Meta's servers. Meta has said it may apply labels based on these signals even when the file carries no metadata at all."
         }
       ]
+    },
+    {
+      "id": "how-creators-handle-it",
+      "title": "How creators can handle a label",
+      "body": "The platform's rules give creators four levers, in increasing order of effort. First, disclose AI use honestly in the upload flow when the content is realistic — a self-applied label is never a policy problem. Second, work on the signal you own: run the file through the checker before posting and strip the file-side metadata if you do not want that input feeding the decision. Third, if the label is wrong — a photo that was only edited — use the in-app feedback on the label itself (the \"AI-generated or misleading\" report option). Meta reviews those reports and has removed labels it judged mistaken, especially where the only signal was editing-tool metadata. Fourth, know what is off the table: there is no setting, request or edit that removes a correct label, and asking followers to work around one does nothing on Meta's side. A label on content that breaks no other rule is not a strike; repeated deception about AI use is what draws removal or account restrictions."
     },
     {
       "id": "metadata-role",
@@ -47,7 +62,7 @@
     {
       "id": "what-this-means",
       "title": "What this means in practice",
-      "body": "Check your file, act on the part you own, and treat the rest as the platform's call. Run the file through the checker to see what it carries; strip the metadata if you want the file-side signal gone; post knowing that the platform may still label from its own signals. No claim is made about any guaranteed outcome — the file-side input is what these tools control, and it is the part this site is for."
+      "body": "Check your file, act on the part you own, and treat the rest as the platform's call. Run the file through the checker to see what it carries; strip the metadata if you want the file-side signal gone; disclose realistic AI use; appeal through the in-app feedback if a label is simply wrong. No claim is made about any guaranteed outcome — the file-side input is what these tools control, and it is the part this site is for."
     }
   ],
   "faq": [
@@ -57,7 +72,15 @@
     },
     {
       "question": "Why was \"Made with AI\" renamed?",
-      "answer": "Meta renamed it to \"AI info\" in 2024 after the first version labelled photos that were only edited. The renaming addressed the wording; the labelling mechanism stayed the same."
+      "answer": "Meta renamed it to \"AI info\" in July 2024 after the first version labelled photos that were only edited. The renaming addressed the wording and how the label shows on photos; the labelling mechanism stayed the same."
+    },
+    {
+      "question": "Can I get a wrong label removed?",
+      "answer": "Yes, through the platform: use the in-app feedback on the label (report it as \"AI-generated or misleading\" — the option to say it is not). Meta reviews these reports and has removed labels it judged mistaken, particularly when the only trigger was editing-tool metadata. There is no self-service setting that turns the label off."
+    },
+    {
+      "question": "Does a label count against my account?",
+      "answer": "Under Meta's rules the label itself is an information measure, not a violation. Content that also breaks another Community Standards policy can be removed regardless of the label, and undisclosed deceptive use of AI is what draws enforcement."
     },
     {
       "question": "Can I see what signals my file carries?",
