@@ -87,7 +87,7 @@ export default function C2paCheckerPage({ route, content }: NativeRouteProps) {
         <Closing
           id="check"
           title="Check a file now"
-          line={<p>Drop any JPG, PNG or WebP above and read the report in your browser — nothing uploads.</p>}
+          line={<p>Drop any JPG, PNG or WebP above and read the report in your browser — nothing uploads. Found credentials you want gone? <a href="/remove-ai-metadata/">Remove AI metadata</a> cuts those blocks from the same file, pixels untouched.</p>}
           action={<a className="ss-primary" href="#tool">Check a file now</a>}
         />
       </main>

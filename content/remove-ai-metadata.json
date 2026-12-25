@@ -1,0 +1,80 @@
+{
+  "title": "Remove AI Metadata From Images – Browser Tool",
+  "description": "Strip C2PA, EXIF, XMP and IPTC metadata from images in your browser. No upload, no account, pixels untouched. Which AI metadata matters and how to remove it.",
+  "h1": "Remove AI Metadata From Images in Your Browser",
+  "heroText": "AI generators write C2PA content credentials into every image they produce, along with EXIF, XMP and IPTC metadata from the tools in between. The tool on this page strips those blocks right in your browser — no upload, no account, pixels untouched. Single images are free; batches belong to [the plans](/pricing/).",
+  "ctas": [
+    {
+      "label": "Strip the metadata now",
+      "href": "/remove-ai-metadata/#tool",
+      "primary": true
+    },
+    {
+      "label": "Check a file for C2PA first",
+      "href": "/c2pa-checker/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-is-ai-metadata",
+      "title": "What AI metadata is and where it hides",
+      "body": "Metadata lives in blocks inside the file, separate from the picture itself. Generators and editors write different kinds, and a single image can carry several at once.",
+      "items": [
+        {
+          "title": "C2PA / JUMBF content credentials",
+          "body": "The block AI generators write. It records that the image was machine-generated and which tool made it, stored as a signed JUMBF structure. This is what platforms read to attach an AI info label."
+        },
+        {
+          "title": "XMP",
+          "body": "An extensible metadata format editors and generators both leave behind. It can carry creation-tool names, edit history and AI-specific tags — another block platforms scan."
+        },
+        {
+          "title": "EXIF",
+          "body": "Camera data: device model, timestamps, capture settings. Some export pipelines stamp it onto generated files even though no camera was involved."
+        },
+        {
+          "title": "IPTC",
+          "body": "Caption and rights fields intended for news photography. Export steps sometimes fill them with titles, descriptions or creator information you did not choose to publish."
+        }
+      ]
+    },
+    {
+      "id": "how-to-remove",
+      "title": "How to remove it",
+      "body": "Drop a JPG, PNG or WebP into the tool above. It reads the metadata blocks, cuts them from the byte stream and rebuilds the file without recompressing — the pixels stay exactly as they were. You see the before-and-after report showing which blocks were found and removed, then download the clean file and post it. To verify a file yourself, run it through the [C2PA checker](/c2pa-checker/) before and after stripping: the report shows the content credentials present, then gone."
+    },
+    {
+      "id": "what-matters",
+      "title": "Which metadata matters for social platforms",
+      "body": "Platforms that label AI content read the file's C2PA content credentials and XMP blocks — those are what removal targets. EXIF and IPTC are safe to strip too; nothing on a platform depends on them being present. One thing to say plainly: no claim is made that any platform's label is guaranteed gone. Platforms also use server-side signals, and stripping the file's metadata is the part you control — the file-side input the label decision reacts to."
+    },
+    {
+      "id": "label-vs-metadata",
+      "title": "Label removal vs metadata removal",
+      "body": "The visible \"made with AI\" or \"AI info\" label on a post is a platform-side display — text the platform draws on top of your image. The metadata is in the file itself, and the file is what you hand over when you post. Stripping the file is what platforms react to on their side: no content credentials in, no metadata signal to read. The label side — how each platform decides to show it and what to expect after posting — is covered in the [Instagram AI label guide](/instagram-ai-label/)."
+    },
+    {
+      "id": "strip-now",
+      "title": "Strip your file now",
+      "body": "Drop your image into the tool above, watch the report cut the blocks out, and download the clean file — the whole thing happens in your browser, and the pixels never change."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does removing metadata change image quality?",
+      "answer": "No. The tool cuts metadata blocks from the byte stream and rebuilds the file without recompressing, so the pixels are untouched — the picture you download is identical to the one you dropped in."
+    },
+    {
+      "question": "Is it safe to strip EXIF and IPTC?",
+      "answer": "Yes. EXIF and IPTC are descriptive fields — camera data, captions, rights text. Social platforms display your image by its pixels; nothing needs those fields to remain for the post to work."
+    },
+    {
+      "question": "Does it work without uploading?",
+      "answer": "Yes. Everything runs in your browser on your device. The file never leaves it — there is no upload step and no account."
+    },
+    {
+      "question": "How do I check a file still carries metadata afterwards?",
+      "answer": "Run it through the C2PA checker before you strip and again after — the after-report shows whether any content credentials remain in the file."
+    }
+  ]
+}

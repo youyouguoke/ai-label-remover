@@ -1,0 +1,71 @@
+{
+  "title": "Instagram AI Label Policy – When Meta Labels a Post \"AI Info\"",
+  "description": "How Instagram's AI info label works: the signals Meta reads, the role of C2PA content credentials, self-disclosure and platform detection — and what you can check on your own file.",
+  "h1": "Instagram's AI Label Policy: When a Post Gets Labelled",
+  "heroText": "Since 2024 Meta has labelled posts it judges to be AI-generated with an \"AI info\" tag. This guide explains the signals behind that decision — including the C2PA content credentials your file may carry — and links to the tools that show what your own file says.",
+  "ctas": [
+    {
+      "label": "Check a file for AI metadata",
+      "href": "/c2pa-checker/",
+      "primary": true
+    },
+    {
+      "label": "Strip the metadata from a file",
+      "href": "/remove-ai-metadata/#tool"
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-the-label-is",
+      "title": "What the label is",
+      "body": "The label is a platform-side tag — an \"AI info\" marker Meta displays on or around a post it has decided to flag. It began as \"Made with AI\" and was renamed in 2024 after the first rollout mislabelled edited photos. The wording changed; the mechanism did not: Meta reads signals, decides, and draws the tag on its side. The label is not stored in your image and cannot be edited out of it — it exists only on the platform."
+    },
+    {
+      "id": "signals",
+      "title": "The signals behind the decision",
+      "body": "Three kinds of input feed the label decision, and they sit in different places:",
+      "items": [
+        {
+          "title": "Content credentials in the file",
+          "body": "C2PA metadata written by AI generators, plus AI-related XMP tags. Industry generators and cameras increasingly embed these, and platforms read them at upload. This is the signal inside your file — the one you can inspect and remove."
+        },
+        {
+          "title": "Disclosure in the upload flow",
+          "body": "Meta asks creators to disclose AI use for realistic content. A yes labels the post regardless of what the file carries."
+        },
+        {
+          "title": "Meta's own detection",
+          "body": "Classifiers that assess the content on Meta's servers. Meta has said it may apply labels based on these signals even when the file carries no metadata at all."
+        }
+      ]
+    },
+    {
+      "id": "metadata-role",
+      "title": "Where metadata fits in",
+      "body": "Of the three signals, only the first lives in the file you post — which makes it the only one you can read and change before uploading. The [C2PA checker](/c2pa-checker/) reports which content credentials and metadata blocks a file carries, in the browser, without uploading it. The [metadata removal tool](/remove-ai-metadata/) cuts those blocks from the byte stream with the pixels untouched. What neither can do is change Meta's own detection or a disclosure already made — see the honest limits in the [made-with-AI label guide](/remove-made-with-ai-label-instagram/)."
+    },
+    {
+      "id": "what-this-means",
+      "title": "What this means in practice",
+      "body": "Check your file, act on the part you own, and treat the rest as the platform's call. Run the file through the checker to see what it carries; strip the metadata if you want the file-side signal gone; post knowing that the platform may still label from its own signals. No claim is made about any guaranteed outcome — the file-side input is what these tools control, and it is the part this site is for."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is the label stored inside my image file?",
+      "answer": "No. The label is drawn by the platform on its side. What your file can carry is C2PA content credentials and XMP metadata — signals the platform reads when deciding to label."
+    },
+    {
+      "question": "Why was \"Made with AI\" renamed?",
+      "answer": "Meta renamed it to \"AI info\" in 2024 after the first version labelled photos that were only edited. The renaming addressed the wording; the labelling mechanism stayed the same."
+    },
+    {
+      "question": "Can I see what signals my file carries?",
+      "answer": "Yes. The C2PA checker on this site reads the file in your browser and reports the content credentials and metadata blocks present — no upload."
+    },
+    {
+      "question": "Does removing metadata guarantee no label?",
+      "answer": "No. It removes the file-side signal. Meta may still label a post from its own detection or from disclosure made during upload."
+    }
+  ]
+}

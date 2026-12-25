@@ -238,6 +238,39 @@
       "copyContractRef": "copy:83c7fa571fe92f644e056bedbbc35e3e735f7a5855fb8ba69635cd4b8201d568",
       "verdict": "not_applicable",
       "lastModified": "2026-12-24"
+    },
+    {
+      "path": "/remove-ai-metadata/",
+      "contentKey": "remove-ai-metadata",
+      "role": "tool_adjacent",
+      "title": "Remove AI Metadata From Images – Browser Tool",
+      "description": "Strip C2PA, EXIF, XMP and IPTC metadata from images in your browser. No upload, no account, pixels untouched. Which AI metadata matters and how to remove it.",
+      "index": true,
+      "navLabel": "Remove AI metadata",
+      "lastModified": "2026-12-25",
+      "canonical": "/remove-ai-metadata/"
+    },
+    {
+      "path": "/remove-made-with-ai-label-instagram/",
+      "contentKey": "remove-made-with-ai-label-instagram",
+      "role": "tool_adjacent",
+      "title": "Remove the Made with AI Label on Instagram – What Actually Works",
+      "description": "Why Instagram attaches the made-with-AI label, which part of it you control, and how to strip the metadata signal your file carries — in your browser, no upload.",
+      "index": true,
+      "navLabel": "Made with AI label",
+      "lastModified": "2026-12-25",
+      "canonical": "/remove-made-with-ai-label-instagram/"
+    },
+    {
+      "path": "/instagram-ai-label/",
+      "contentKey": "instagram-ai-label",
+      "role": "guide",
+      "title": "Instagram AI Label Policy – When Meta Labels a Post \"AI Info\"",
+      "description": "How Instagram's AI info label works: the signals Meta reads, the role of C2PA content credentials, self-disclosure and platform detection — and what you can check on your own file.",
+      "index": true,
+      "navLabel": "Instagram AI label policy",
+      "lastModified": "2026-12-25",
+      "canonical": "/instagram-ai-label/"
     }
   ],
   "nav": [
@@ -252,6 +285,10 @@
     {
       "label": "C2PA Checker",
       "href": "/c2pa-checker/"
+    },
+    {
+      "label": "Remove AI metadata",
+      "href": "/remove-ai-metadata/"
     }
   ],
   "navGroups": [],
@@ -951,6 +988,18 @@
           "href": "/c2pa-checker/"
         },
         {
+          "label": "Remove AI metadata",
+          "href": "/remove-ai-metadata/"
+        },
+        {
+          "label": "Remove \"Made with AI\" label on Instagram",
+          "href": "/remove-made-with-ai-label-instagram/"
+        },
+        {
+          "label": "Instagram AI label policy",
+          "href": "/instagram-ai-label/"
+        },
+        {
           "label": "Pricing",
           "href": "/pricing/"
         }
@@ -995,5 +1044,6 @@
       "google_sign_in",
       "payment_platform"
     ]
-  }
+  },
+  "googleSiteVerification": "dsvNRy-q5z4BSSHNVsjI4G8WHzU6HXlNrN_i_VO1qOw"
 }

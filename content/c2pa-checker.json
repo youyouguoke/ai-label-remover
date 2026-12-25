@@ -19,7 +19,7 @@
     {
       "id": "read-in-browser",
       "title": "Read a file in your browser",
-      "body": "Drag in any JPG, PNG or WebP and the report builds on the spot. Nothing uploads — [this site's data practices](/privacy/) say what is stored, which is nothing about your files."
+      "body": "Drag in any JPG, PNG or WebP and the report builds on the spot. Nothing uploads — [this site's data practices](/privacy/) say what is stored, which is nothing about your files. When the report shows credentials you would rather not publish, [remove AI metadata](/remove-ai-metadata/) strips them in the same browser, no upload either way."
     },
     {
       "id": "what-c2pa-is",

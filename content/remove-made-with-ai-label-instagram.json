@@ -1,0 +1,85 @@
+{
+  "title": "Remove the Made with AI Label on Instagram – What Actually Works",
+  "description": "Why Instagram attaches the made-with-AI label, which part of it you control, and how to strip the metadata signal your file carries — in your browser, no upload.",
+  "h1": "Remove the \"Made with AI\" Label on Instagram: What You Control",
+  "heroText": "Instagram attaches an AI info label to a post from signals it reads on its side — and one of those signals lives in your file. This page separates what you can change from what you cannot, and strips the file-side signal right in your browser: no upload, no account.",
+  "ctas": [
+    {
+      "label": "Strip the metadata now",
+      "href": "/remove-ai-metadata/#tool",
+      "primary": true
+    },
+    {
+      "label": "Check what your file carries",
+      "href": "/c2pa-checker/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-the-label-attaches",
+      "title": "How the label gets onto a post",
+      "body": "A label is not part of your image. It is text the platform draws over the post after it reads signals about the file and the upload. Three kinds of signal decide it:",
+      "items": [
+        {
+          "title": "Metadata in the file",
+          "body": "C2PA content credentials and AI-related XMP tags written by the generator. This is the signal that travels inside your file — and the one you can remove before posting."
+        },
+        {
+          "title": "Self-disclosure",
+          "body": "If the upload flow asks whether AI was used and the answer is yes, the platform labels the post from your answer alone, no metadata required."
+        },
+        {
+          "title": "Platform-side detection",
+          "body": "Classifiers that judge the pixels and the account context on the platform's servers. This runs after upload and outside your file entirely."
+        }
+      ]
+    },
+    {
+      "id": "what-you-control",
+      "title": "What you control: the file",
+      "body": "The metadata signal is the part inside your file, so it is the part you can act on. The tool on the [Remove AI metadata](/remove-ai-metadata/) page cuts C2PA, XMP, EXIF and IPTC blocks from the byte stream without recompressing — the pixels stay byte-identical. Run the file through the [C2PA checker](/c2pa-checker/) before and after to see the credentials present, then gone. Say it plainly: no claim is made that the label is guaranteed gone. Stripping removes the file-side input; it does not change what the platform's own detection or your own disclosure answers do."
+    },
+    {
+      "id": "what-you-cannot-control",
+      "title": "What you cannot control",
+      "body": "Two signals stay on the platform's side. Its classifiers can label a post from the pixels alone, with no metadata to read. And if AI use was disclosed in the upload flow, the label follows the disclosure, not the file. Neither is affected by stripping metadata, and any guide promising otherwise is promising more than the mechanism allows."
+    },
+    {
+      "id": "steps",
+      "title": "The order that makes sense",
+      "body": "Check first, strip second, verify third:",
+      "items": [
+        {
+          "title": "Check the file",
+          "body": "Drop it into the C2PA checker to see which content credentials and metadata blocks it carries."
+        },
+        {
+          "title": "Strip the metadata",
+          "body": "Run the same file through the removal tool and download the clean copy — nothing uploads at any step."
+        },
+        {
+          "title": "Verify the result",
+          "body": "Run the clean file through the checker again; the after-report should show the credentials gone."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does stripping metadata remove the label for certain?",
+      "answer": "No, and no honest page will say otherwise. Stripping removes the metadata signal your file carries. The platform can still label a post from its own detection or from a disclosure made during upload."
+    },
+    {
+      "question": "Does removing metadata change the image?",
+      "answer": "Not the picture. The tool cuts metadata blocks from the byte stream and rebuilds the file without recompressing, so the pixels are untouched."
+    },
+    {
+      "question": "Do I need an account or an upload?",
+      "answer": "Neither. Both the checker and the removal tool run entirely in your browser; the file never leaves your device."
+    },
+    {
+      "question": "How does Instagram decide to show the label?",
+      "answer": "That is the platform's policy — which signals it reads and when it applies the label. The separate Instagram AI label guide covers the policy side."
+    }
+  ]
+}
