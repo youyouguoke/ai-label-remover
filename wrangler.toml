@@ -64,6 +64,9 @@ database_id = "9d1b3790-079c-44a0-8825-170e39625437"
 NEXT_PUBLIC_SITE_URL = "https://ai-label-remover.youyouguoke.workers.dev"
 SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj-1d1dbc7e-6c2"
+# Production pages enforce script-src so analytics hosts from csp.json and
+# withMeasurementHosts are actually allowed, not merely listed in code.
+CSP_SCRIPT_SRC = "enforce"
 
 [[env.production.d1_databases]]
 binding = "DB"
