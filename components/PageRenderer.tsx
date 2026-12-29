@@ -1,8 +1,8 @@
 import type { Route, SiteConfig, SiteLocale } from "../lib/site-config";
-import { Fragment } from "react";
 import { absoluteSiteUrl, hreflangAlternates, isPreviewDeployment, localeNav, localeNavGroups, localeNavMore, normalizeRoutePath, ogLocaleFor } from "../lib/site-config";
 import type { PageContent } from "../lib/content";
 import { recipeStyles } from "./native/recipe-styles";
+import { AnalyticsHeadTags } from "./AnalyticsHeadTags";
 import { staticAssetHref } from "../lib/static-assets";
 import { mergeJsonLdGraph } from "../lib/json-ld-graph";
 import { shareCard } from "../lib/share-card";
@@ -421,26 +421,8 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
         {ogImage ? <meta name="twitter:image" content={absoluteSiteUrl(ogImage)} /> : null}
         {pageGraph ? <script type="application/ld+json">{JSON.stringify(pageGraph)}</script> : null}
         {/* Measurement tags (config.analyticsTags) load on production pages only — never on a preview.
-            They are the site's own head scripts; SiteEvents pushes page_view onto them. */}
-        {!preview && config.analyticsTags
-          ? [
-              typeof config.analyticsTags.gtm === "string" && /^GTM-[A-Za-z0-9]+$/.test(config.analyticsTags.gtm) ? (
-                <script key="gtm" dangerouslySetInnerHTML={{ __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${config.analyticsTags.gtm}');` }} />
-              ) : null,
-              typeof config.analyticsTags.ga4 === "string" && /^G-[A-Za-z0-9]+$/.test(config.analyticsTags.ga4) ? (
-                <Fragment key="ga4">
-                  <script async src={`https://www.googletagmanager.com/gtag/js?id=${config.analyticsTags.ga4}`} />
-                  <script dangerouslySetInnerHTML={{ __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${config.analyticsTags.ga4}');` }} />
-                </Fragment>
-              ) : null,
-              typeof config.analyticsTags.clarity === "string" && /^[a-z0-9]{6,20}$/.test(config.analyticsTags.clarity) ? (
-                <script key="clarity" dangerouslySetInnerHTML={{ __html: `(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","${config.analyticsTags.clarity}");` }} />
-              ) : null,
-              config.analyticsTags.plausible && typeof config.analyticsTags.plausible.src === "string" && typeof config.analyticsTags.plausible.domain === "string" && /^https:\/\//.test(config.analyticsTags.plausible.src) ? (
-                <script key="plausible" defer data-domain={config.analyticsTags.plausible.domain} src={config.analyticsTags.plausible.src} />
-              ) : null,
-            ].filter(Boolean)
-          : null}
+            They are appended client-side by AnalyticsHeadTags so the page ships no raw inline HTML. */}
+        {!preview && config.analyticsTags ? <AnalyticsHeadTags key="analytics-head-tags" /> : null}
         {/* PageRenderer owns <head>, so Next never injects app/globals.css.
             The page's whole look is the site's own: its recipe below and the
             styles its engineer writes. */}
