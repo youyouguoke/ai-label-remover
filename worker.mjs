@@ -38,6 +38,10 @@ const MEASUREMENT_SCRIPT_HOSTS = [
   "https://www.clarity.ms", "https://*.clarity.ms",
   "https://static.cloudflareinsights.com",
   "https://plausible.io",
+  // The site's own Plausible host (analyticsTags.plausible.src). Kept beside
+  // the shared list so a connect-src or script-src written elsewhere still
+  // allows the tag and its reporting calls.
+  "https://plausible.shipsolo.io",
 ];
 const MEASUREMENT_CONNECT_HOSTS = [
   ...MEASUREMENT_SCRIPT_HOSTS,
