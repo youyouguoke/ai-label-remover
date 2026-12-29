@@ -20,6 +20,8 @@ type Props = {
 const ACCEPT = "image/jpeg,image/png,image/webp";
 
 export function MetadataTool({ mode, id, strings, sampleHref }: Props) {
+  /** The jtbd capability this tool instance runs: strip-labels or c2pa-scan. */
+  const capability = mode === "strip" ? "strip-labels" : "c2pa-scan";
   const [file, setFile] = useState<File | null>(null);
   const [status, setStatus] = useState<Status>("idle");
   const [result, setResult] = useState<CapabilityResult | null>(null);
@@ -65,7 +67,7 @@ export function MetadataTool({ mode, id, strings, sampleHref }: Props) {
     setStatus("working");
     setError("");
     try {
-      const runner = capabilityRunners[mode === "strip" ? "strip-labels" : "c2pa-scan"];
+      const runner = capabilityRunners[capability];
       const res = await runner(
         { file: source },
         { params: { mode: mode === "inspect" ? "inspect" : "strip" } },
@@ -84,7 +86,7 @@ export function MetadataTool({ mode, id, strings, sampleHref }: Props) {
       setError(strings.errorTitle);
       setStatus("error");
     }
-  }, [file, id, mode, status, strings.errorTitle]);
+  }, [capability, file, id, mode, status, strings.errorTitle]);
   const reset = useCallback(() => {
     revoke();
     setFile(null);
@@ -215,6 +217,7 @@ export function MetadataTool({ mode, id, strings, sampleHref }: Props) {
             <p className="ss-error" role="alert">{error}</p>
           ) : null}
           <PrimaryAction
+            data-jtbd-action={capability}
             onClick={() => void run()}
             aria-disabled={!ready}
             hint={strings.notReadyHint}
@@ -226,7 +229,7 @@ export function MetadataTool({ mode, id, strings, sampleHref }: Props) {
           </PrimaryAction>
           {sampleHref ? (
             <p className="tool-sample-row" data-product-demo="public-sample">
-              <button type="button" className="ss-secondary tool-sample" data-shipsite-sample data-demo-sample onClick={loadSample}>
+              <button type="button" className="ss-secondary tool-sample" data-shipsite-sample data-demo-sample data-jtbd-action={`${capability}-sample`} onClick={loadSample}>
                 {strings.trySample}
               </button>
               <small>{strings.sampleNote}</small>

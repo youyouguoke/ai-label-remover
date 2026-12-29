@@ -995,5 +995,15 @@
       "google_sign_in",
       "payment_platform"
     ]
-  }
+  },
+  "analyticsTags": {
+    "ga4": "G-048EX7JF9X",
+    "clarity": "zycezboecx",
+    "gtm": "GTM-NBFZJ7CR",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "ai-label-remover.org"
+    }
+  },
+  "googleSiteVerification": "dsvNRy-q5z4BSSHNVsjI4G8WHzU6HXlNrN_i_VO1qOw"
 }
