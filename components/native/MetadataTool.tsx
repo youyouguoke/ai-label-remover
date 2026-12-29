@@ -216,6 +216,7 @@ export function MetadataTool({ mode, id, strings, sampleHref }: Props) {
           ) : null}
           <PrimaryAction
             onClick={() => void run()}
+            data-jtbd-action={mode === "strip" ? "strip-labels" : "c2pa-scan"}
             aria-disabled={!ready}
             hint={strings.notReadyHint}
             aria-busy={status === "working"}
