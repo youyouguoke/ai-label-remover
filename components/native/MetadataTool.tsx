@@ -28,6 +28,7 @@ export function MetadataTool({ mode, id, strings, sampleHref }: Props) {
   const [offset, setOffset] = useState({ x: 0, y: 0 });
   const [dragOver, setDragOver] = useState(false);
   const [viaSample, setViaSample] = useState(false);
+  const [example, setExample] = useState<CapabilityResult | null>(null);
   const previewUrl = useRef<string | null>(null);
   const drag = useRef<{ x: number; y: number } | null>(null);
 
@@ -124,9 +125,40 @@ export function MetadataTool({ mode, id, strings, sampleHref }: Props) {
   const labeled =
     result != null &&
     /c2pa/i.test(JSON.stringify(result.table ?? "") + (result.message ?? "") + (result.detail ?? ""));
+  const exampleLabeled =
+    example != null &&
+    /c2pa/i.test(JSON.stringify(example.table ?? "") + (example.message ?? "") + (example.detail ?? ""));
 
+  const capability = mode === "strip" ? "strip-labels" : "c2pa-scan";
+
+  // Idle example: run the tool once on the built-in labelled sample so the
+  // page shows a real result before the visitor uploads anything. No download
+  // link is shown — the visitor's own run produces their own file.
+  const exampleUrl = useRef<string | null>(null);
+  useEffect(() => {
+    let cancelled = false;
+    const runner = capabilityRunners[mode === "strip" ? "strip-labels" : "c2pa-scan"];
+    const source = new File([buildLabeledJpeg()], "labeled-photo.jpg", { type: "image/jpeg" });
+    runner({ file: source }, { params: { mode: mode === "inspect" ? "inspect" : "strip" } })
+      .then((res) => {
+        if (cancelled) return;
+        if (res.status === "success") {
+          exampleUrl.current = res.file?.url ?? null;
+          setExample(res);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+      if (exampleUrl.current) {
+        URL.revokeObjectURL(exampleUrl.current);
+        exampleUrl.current = null;
+      }
+    };
+  }, [mode]);
   return (
-    <ToolFrame
+    <div data-capability={capability} data-operation={capability}>
+      <ToolFrame
       id={id}
       label={mode === "strip" ? strings.stripTitle : strings.scanTitle}
       state={status === "idle" ? "idle" : status === "working" ? "working" : status === "error" ? "error" : "success"}
@@ -235,7 +267,8 @@ export function MetadataTool({ mode, id, strings, sampleHref }: Props) {
         </div>
       }
       result={
-        status === "success" && result ? (
+        <>
+        {status === "success" && result ? (
           <div id={`${id}-result`} className="tool-result" data-tool-output="" data-shipsite-result="" data-demo-result={viaSample ? "true" : undefined}>
             {mode === "strip" ? (
               <>
@@ -271,8 +304,31 @@ export function MetadataTool({ mode, id, strings, sampleHref }: Props) {
               <button type="button" className="ss-secondary" onClick={reset}>{strings.reset}</button>
             </p>
           </div>
-        ) : null
+        ) : null}
+        {status === "idle" && !file && example ? (
+          <div id={`${id}-result`} className="tool-result tool-example" data-tool-output="" data-shipsite-result="" data-demo-result="true">
+            {mode === "strip" ? (
+              <>
+                <h3 className="tool-verdict">{strings.resultTitle}</h3>
+                <p className="tool-note">
+                  {`${(example.table?.rows ?? []).length} ${strings.removedSuffix}`}&nbsp;— {strings.keptNote}
+                </p>
+              </>
+            ) : (
+              <>
+                <h3 className="tool-verdict" data-verdict={exampleLabeled ? "labeled" : "clean"}>
+                  {exampleLabeled ? strings.verdictLabeled : strings.verdictClean}
+                </h3>
+                <p className="tool-note">{exampleLabeled ? strings.verdictLabeledDetail : strings.verdictCleanDetail}</p>
+              </>
+            )}
+            {example.table ? <MetadataReport table={example.table} /> : null}
+            <p className="tool-note">{strings.sampleNote}</p>
+          </div>
+        ) : null}
+        </>
       }
     />
+    </div>
   );
 }

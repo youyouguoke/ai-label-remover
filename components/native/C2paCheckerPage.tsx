@@ -41,6 +41,34 @@ export default function C2paCheckerPage({ route, content }: NativeRouteProps) {
   }));
   const readResults = content.sections.find((s) => s.id === "how-to-read-results");
 
+  /** Prose sections gain a worked example or key-numbers table beside the column. */
+  const checkerAsides: Record<string, React.ReactNode> = {
+    "read-in-browser": (
+      <table>
+        <thead>
+          <tr><th scope="col">What the report shows</th><th scope="col">What it means</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Content credentials: present</td><td>A C2PA manifest is in the file — the tool names its generator or editor</td></tr>
+          <tr><td>XMP / EXIF / IPTC: listed</td><td>These blocks are read and shown field by field</td></tr>
+          <tr><td>No credentials found</td><td>Nothing was cut yet either — the file simply carries none</td></tr>
+        </tbody>
+      </table>
+    ),
+    "how-to-read-results": (
+      <table>
+        <thead>
+          <tr><th scope="col">Worked example: one labelled photo</th><th scope="col">Report line</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Before</td><td>Content credentials: present · XMP ai-generative-configure found</td></tr>
+          <tr><td>After Remove AI metadata</td><td>Content credentials: none · XMP: absent · pixels byte-identical</td></tr>
+        </tbody>
+      </table>
+    ),
+  };
+
+
   return (
     <div className="page page-checker">
       <a className="ss-skip" href="#main">Skip to content</a>
@@ -64,13 +92,13 @@ export default function C2paCheckerPage({ route, content }: NativeRouteProps) {
           }
           if (section.id === readResults?.id && section.items) {
             return (
-              <Section key={section.id} id={readResults.id} title={section.title} lead={<p>{md(section.body)}</p>}>
+              <Section key={section.id} id={readResults.id} title={section.title} lead={<p>{md(section.body)}</p>} aside={checkerAsides[section.id]}>
                 <Points items={section.items.map((item) => ({ key: item.title, title: item.title, text: item.body }))} />
               </Section>
             );
           }
           return (
-            <Section key={section.id} id={section.id} title={section.title} lead={section.body ? <p>{md(section.body)}</p> : undefined}>
+            <Section key={section.id} id={section.id} title={section.title} lead={section.body ? <p>{md(section.body)}</p> : undefined} aside={checkerAsides[section.id]}>
               {section.items?.length ? (
                 <Points items={section.items.map((item) => ({ key: item.title, title: item.title, text: item.body }))} />
               ) : null}
