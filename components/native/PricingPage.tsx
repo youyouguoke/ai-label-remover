@@ -60,9 +60,9 @@ export default function PricingPage({ route, content }: NativeRouteProps) {
               {[
                 { billing: undefined, name: "Free", price: "$0", period: "forever", terms: "No account, no card.", features: ["Single images (JPG/PNG/WebP, up to 25 MB)", "Stripped in your browser, pixels untouched", "Before/after metadata report on every file"], action: null, featured: false },
                 { billing: "month", name: "Creator", price: "$1", period: "first month, then $7/mo", terms: "Intro price for new customers, then the regular price.", features: ["Batch-strip up to 50 images in one drop", "MP4/MOV video up to 10 min / 500 MB per file", "Images up to 100 MB", "Same in-browser privacy"], action: null, featured: true },
-                { billing: "year", name: "Creator yearly", price: "$5.83", period: "per month, billed $70 yearly", terms: "Save 17% against monthly. A full year of everything in Creator.", features: ["12 months for the price of 10."], action: null, featured: false },
+                { billing: "year", name: "Creator yearly", price: "$5.83", period: "per month, billed $70 yearly", terms: "Save 17% against monthly. A full year of everything in Creator.", features: ["One charge of $70 covers the year. Cancel before the next renewal and the year you paid for stays open."], action: null, featured: false },
                 { billing: "month", name: "Studio", price: "$19", period: "per month", terms: "For daily, multi-platform output.", features: ["Up to 200 images per batch", "Video up to 30 min / 1 GB per file", "Images up to 300 MB"], action: null, featured: false },
-                { billing: "year", name: "Studio yearly", price: "$15.83", period: "per month, billed $190 yearly", terms: "Save 17% against monthly. A full year of everything in Studio.", features: ["12 months for the price of 10."], action: null, featured: false },
+                { billing: "year", name: "Studio yearly", price: "$15.83", period: "per month, billed $190 yearly", terms: "One yearly charge of $190. A full year of everything in Studio.", features: ["The same 200-image batches, 30-minute video and 300 MB images as monthly Studio, prepaid for the year."], action: null, featured: false },
               ].map((plan) => (
                 <PlanCard
                   key={plan.name}

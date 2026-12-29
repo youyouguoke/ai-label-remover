@@ -77,11 +77,14 @@ a.ss-primary {
 .ss-primary:hover { filter: brightness(1.06); }
 .ss-primary:active { filter: brightness(0.92); transform: translateY(1px); }
 .ss-primary:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+/* Not ready keeps the accent fill and fades, so the primary action stays the
+   solid accent button at every width, including 390px before a file is chosen. */
 .ss-primary[aria-disabled="true"], .ss-primary:disabled {
-  background: var(--secondary-soft);
-  border-color: var(--line);
-  color: var(--text-muted);
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
   cursor: not-allowed;
+  opacity: 0.55;
   filter: none;
   transform: none;
 }
@@ -209,8 +212,11 @@ main p a, main li a, .ss-hero-intro a, .ss-lead a { text-decoration: underline; 
 /* reading rhythm: one space between sibling sections */
 main > section.ss-section + section.ss-section { margin-top: var(--space-section); }
 
-/* lists breathe */
-main ul > li + li { margin-top: 0.4em; }
+/* lists breathe. The kit sets .ss-detail list items to --space-xs (~7px), which is
+   too tight for two-line items. Section wraps page lists in .ss-detail, so the
+   selector has to reach through that wrapper and beat the kit's own rule. */
+main :where(ul, ol) > li + li,
+.ss-detail :where(ul, ol) > li + li { margin-top: 0.75em; margin-block-start: 0.75em; }
 
 /* one reading measure for prose */
 main p, main li { max-width: 72ch; }
